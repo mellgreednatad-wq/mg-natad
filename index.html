@@ -1,12 +1,13 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Luxeaura Jewels | Account</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -21,54 +22,58 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #f5f0eb;
+    background: linear-gradient(135deg, #211a16, #5b4230);
     padding: 20px;
 }
 
 .container {
     width: 100%;
-    max-width: 430px;
-    background: white;
+    max-width: 440px;
+    background: #fffaf3;
     padding: 45px 35px;
-    border-radius: 15px;
-    box-shadow: 0 10px 40px rgba(0,0,0,.08);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
     text-align: center;
 }
 
 .logo {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 38px;
+    font-size: 42px;
     color: #a47c50;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
 }
 
 .subtitle {
-    color: #888;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 30px;
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
 }
 
 h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 29px;
-    margin-bottom: 10px;
+    font-size: 34px;
+    color: #382a21;
+    margin-bottom: 8px;
 }
 
 .description {
     color: #888;
-    font-size: 13px;
+    font-size: 12px;
     margin-bottom: 25px;
+    line-height: 1.7;
 }
 
 input {
     width: 100%;
-    padding: 14px;
+    padding: 15px;
     margin: 8px 0;
-    border: 1px solid #ddd;
+    border: 1px solid #ded5c9;
     border-radius: 5px;
     outline: none;
     font-family: inherit;
+    font-size: 13px;
+    background: white;
 }
 
 input:focus {
@@ -77,40 +82,27 @@ input:focus {
 
 .main-btn {
     width: 100%;
-    padding: 15px;
+    padding: 16px;
     margin-top: 15px;
     background: #a47c50;
     color: white;
-    border: none;
+    border: 1px solid #a47c50;
     border-radius: 5px;
     cursor: pointer;
+    font-size: 11px;
     font-weight: 600;
+    letter-spacing: 2px;
+    transition: .3s;
 }
 
-.google-btn {
-    width: 100%;
-    padding: 14px;
-    margin-top: 15px;
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: 600;
-}
-
-.google-btn:hover {
-    background: #f8f8f8;
-}
-
-.divider {
-    margin: 20px 0;
-    color: #999;
-    font-size: 12px;
+.main-btn:hover {
+    background: #382a21;
+    border-color: #382a21;
 }
 
 .switch {
     margin-top: 25px;
-    font-size: 13px;
+    font-size: 12px;
     color: #777;
 }
 
@@ -120,17 +112,49 @@ input:focus {
     cursor: pointer;
 }
 
+.switch span:hover {
+    text-decoration: underline;
+}
+
 .hidden {
-    display: none;
+    display: none !important;
 }
 
 #message {
-    margin-top: 15px;
+    margin-top: 18px;
     font-size: 12px;
-    color: #a47c50;
+    line-height: 1.6;
     overflow-wrap: anywhere;
+    color: #a47c50;
 }
 
+.product-info {
+    background: #f2e9dc;
+    border-left: 3px solid #a47c50;
+    padding: 13px;
+    margin-bottom: 20px;
+    color: #66513b;
+    font-size: 12px;
+    text-align: left;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: #a47c50;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 35px 22px;
+    }
+
+    .logo {
+        font-size: 36px;
+    }
+}
 </style>
 </head>
 
@@ -141,33 +165,43 @@ input:focus {
     <div class="logo">Luxeaura Jewels</div>
     <div class="subtitle">ELEGANCE IN EVERY DETAIL</div>
 
+    <div id="selectedProduct" class="product-info hidden"></div>
+
     <!-- SIGN UP -->
     <div id="signup">
 
         <h2>Create Account</h2>
-        <p class="description">Join Luxeaura Jewels today.</p>
+
+        <p class="description">
+            Join Luxeaura Jewels and discover timeless elegance.
+        </p>
 
         <form id="signupForm">
-            <input type="text" id="signupName"
-            placeholder="Full Name" autocomplete="name" required>
 
-            <input type="email" id="signupEmail"
-            placeholder="Email Address" autocomplete="email" required>
+            <input type="text"
+            id="signupName"
+            placeholder="Full Name"
+            autocomplete="name"
+            required>
 
-            <input type="password" id="signupPassword"
+            <input type="email"
+            id="signupEmail"
+            placeholder="Email Address"
+            autocomplete="email"
+            required>
+
+            <input type="password"
+            id="signupPassword"
             placeholder="Password (at least 6 characters)"
-            autocomplete="new-password" minlength="6" required>
+            autocomplete="new-password"
+            minlength="6"
+            required>
 
             <button class="main-btn" type="submit">
                 CREATE ACCOUNT
             </button>
+
         </form>
-
-        <div class="divider">OR CONTINUE WITH</div>
-
-        <button class="google-btn" id="googleSignup">
-            🌐 Sign up with Google
-        </button>
 
         <p class="switch">
             Already have an account?
@@ -180,27 +214,30 @@ input:focus {
     <div id="signin" class="hidden">
 
         <h2>Welcome Back</h2>
-        <p class="description">Sign in to your Luxeaura account.</p>
+
+        <p class="description">
+            Sign in to your Luxeaura account.
+        </p>
 
         <form id="signinForm">
 
-            <input type="email" id="signinEmail"
-            placeholder="Email Address" autocomplete="email" required>
+            <input type="email"
+            id="signinEmail"
+            placeholder="Email Address"
+            autocomplete="email"
+            required>
 
-            <input type="password" id="signinPassword"
-            placeholder="Password" autocomplete="current-password" required>
+            <input type="password"
+            id="signinPassword"
+            placeholder="Password"
+            autocomplete="current-password"
+            required>
 
             <button class="main-btn" type="submit">
                 SIGN IN
             </button>
 
         </form>
-
-        <div class="divider">OR</div>
-
-        <button class="google-btn" id="googleSignin">
-            🌐 Sign in with Google
-        </button>
 
         <p class="switch">
             Don't have an account?
@@ -213,9 +250,10 @@ input:focus {
     <div id="account" class="hidden">
 
         <h2>Welcome to Luxeaura!</h2>
+
         <p class="description" id="userInfo"></p>
 
-        <button class="main-btn" id="logout">
+        <button class="main-btn" id="logout" type="button">
             SIGN OUT
         </button>
 
@@ -223,9 +261,15 @@ input:focus {
 
     <p id="message" role="status" aria-live="polite"></p>
 
+    <a class="back-link"
+    href="https://sites.google.com/view/mellgreedmnatad/home">
+        ← Back to Luxeaura Jewels
+    </a>
+
 </div>
 
 <script type="module" src="./script.js"></script>
 
 </body>
 </html>
+```
