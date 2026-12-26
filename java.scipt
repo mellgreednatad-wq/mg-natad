@@ -7,7 +7,7 @@ import {
     updateProfile
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-// Firebase Configuration
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
     apiKey: "AIzaSyDuBPlmE7erUUx7hQ9SZBYHAzQCcyvZ7bI",
     authDomain: "luxeaura-708ac.firebaseapp.com",
@@ -18,60 +18,82 @@ const firebaseConfig = {
     measurementId: "G-ZWG8ZPNH77"
 };
 
-// Initialize Firebase
+// INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// Sign-up form
+// GET FORM ELEMENTS
 const signupForm = document.getElementById("signupForm");
+const message = document.getElementById("message");
 
-if (signupForm) {
-    signupForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
+// SIGN-UP FUNCTION
+signupForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-        const name = document.getElementById("fullName").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const password = document.getElementById("password").value;
-        const confirmPassword = document.getElementById("confirmPassword").value;
-        const message = document.getElementById("message");
-        const button = signupForm.querySelector("button");
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const terms = document.getElementById("terms").checked;
 
-        if (password !== confirmPassword) {
-            message.textContent = "Passwords do not match.";
-            return;
-        }
+    const button = signupForm.querySelector(".create-btn");
 
-        if (password.length < 8) {
-            message.textContent = "Password must be at least 8 characters.";
-            return;
-        }
+    // VALIDATION
+    if (password.length < 8) {
+        message.textContent = "Password must be at least 8 characters.";
+        return;
+    }
 
-        try {
-            button.disabled = true;
-            button.textContent = "Creating Account...";
-            message.textContent = "";
+    if (password !== confirmPassword) {
+        message.textContent = "Passwords do not match.";
+        return;
+    }
 
-            const userCredential = await createUserWithEmailAndPassword(
-                auth,
-                email,
-                password
-            );
+    if (!terms) {
+        message.textContent = "Please agree to the Terms and Conditions.";
+        return;
+    }
 
-            await updateProfile(userCredential.user, {
-                displayName: name
-            });
+    try {
+        button.disabled = true;
+        button.textContent = "CREATING ACCOUNT...";
+        message.textContent = "";
 
-            message.textContent = "Account created successfully!";
+        // CREATE FIREBASE ACCOUNT
+        const userCredential = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
 
-            setTimeout(() => {
-                window.location.href = "index.html";
-            }, 1500);
+        // SAVE CUSTOMER NAME
+        await updateProfile(userCredential.user, {
+            displayName: fullName
+        });
 
-        } catch (error) {
+        message.style.color = "#8a7045";
+        message.textContent = "Welcome to Luxeaura Jewels! Account created successfully.";
+
+        // REDIRECT TO HOMEPAGE
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1800);
+
+    } catch (error) {
+        message.style.color = "#b33a3a";
+
+        if (error.code === "auth/email-already-in-use") {
+            message.textContent = "This email is already registered.";
+        } else if (error.code === "auth/invalid-email") {
+            message.textContent = "Please enter a valid email address.";
+        } else if (error.code === "auth/weak-password") {
+            message.textContent = "Please choose a stronger password.";
+        } else {
             message.textContent = error.message;
-        } finally {
-            button.disabled = false;
-            button.textContent = "Create Account";
         }
-    });
-}
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "CREATE ACCOUNT";
+    }
+});
