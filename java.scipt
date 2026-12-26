@@ -9,7 +9,7 @@ import {
   signInWithPopup
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-// Firebase configuration
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
   apiKey: "AIzaSyDuBPlmE7erUUx7hQ9SZBYHAzQCcyvZ7bI",
   authDomain: "luxeaura-708ac.firebaseapp.com",
@@ -20,11 +20,12 @@ const firebaseConfig = {
   measurementId: "G-ZWG8ZPNH77"
 };
 
+// INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
 const googleProvider = new GoogleAuthProvider();
 
+// ELEMENTS
 const signupForm = document.getElementById("signupForm");
 const googleBtn = document.getElementById("googleBtn");
 const message = document.getElementById("message");
@@ -34,7 +35,7 @@ function showMessage(text, color = "red") {
   message.style.color = color;
 }
 
-// Email and password registration
+// EMAIL SIGN UP
 signupForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -43,6 +44,11 @@ signupForm.addEventListener("submit", async (event) => {
   const password = document.getElementById("password").value;
   const confirmPassword = document.getElementById("confirmPassword").value;
   const terms = document.getElementById("terms").checked;
+
+  if (!terms) {
+    showMessage("Please accept the Terms and Conditions.");
+    return;
+  }
 
   if (password.length < 8) {
     showMessage("Password must be at least 8 characters.");
@@ -54,31 +60,24 @@ signupForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  if (!terms) {
-    showMessage("Please agree to the Terms and Conditions.");
-    return;
-  }
-
   const button = signupForm.querySelector(".create-btn");
   button.disabled = true;
   button.textContent = "CREATING ACCOUNT...";
 
   try {
-    const userCredential = await createUserWithEmailAndPassword(
+    const result = await createUserWithEmailAndPassword(
       auth,
       email,
       password
     );
 
-    await updateProfile(userCredential.user, {
+    await updateProfile(result.user, {
       displayName: fullName
     });
 
     showMessage("Account created successfully!", "green");
 
-    setTimeout(() => {
-      window.location.href = "index.html";
-    }, 1200);
+    window.location.href = "index.html";
 
   } catch (error) {
     showMessage(error.message);
@@ -88,24 +87,20 @@ signupForm.addEventListener("submit", async (event) => {
   }
 });
 
-// Google registration
+// GOOGLE SIGN UP
 googleBtn.addEventListener("click", async () => {
   if (!document.getElementById("terms").checked) {
-    showMessage("Please agree to the Terms and Conditions.");
+    showMessage("Please accept the Terms and Conditions.");
     return;
   }
 
   googleBtn.disabled = true;
-  showMessage("Connecting to Google...", "#a77b45");
 
   try {
     await signInWithPopup(auth, googleProvider);
 
     showMessage("Google sign-in successful!", "green");
-
-    setTimeout(() => {
-      window.location.href = "index.html";
-    }, 1000);
+    window.location.href = "index.html";
 
   } catch (error) {
     showMessage(error.message);
