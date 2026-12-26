@@ -2,140 +2,294 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign Up | Luxeaura Jewels</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | Luxeaura Jewels</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Georgia, serif;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, #f5e8dc, #e8d0bd);
-      padding: 20px;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    .container {
-      width: 100%;
-      max-width: 420px;
-      background: #fffaf5;
-      padding: 40px 32px;
-      border-radius: 18px;
-      box-shadow: 0 10px 35px rgba(0,0,0,.12);
-      text-align: center;
-    }
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: linear-gradient(135deg, #ead8c8, #f8eee6, #dfc3ad);
+  font-family: 'Montserrat', sans-serif;
+}
 
-    h1 {
-      color: #8b6248;
-      margin-bottom: 10px;
-    }
+.container {
+  width: 100%;
+  max-width: 450px;
+  background: #fffdf9;
+  padding: 45px 38px;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(80, 48, 30, .14);
+  text-align: center;
+  border: 1px solid #ead8c8;
+}
 
-    .subtitle {
-      color: #967c6b;
-      margin-bottom: 28px;
-      font-size: 14px;
-    }
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 39px;
+  font-weight: 700;
+  color: #80583e;
+  letter-spacing: 1px;
+}
 
-    input {
-      width: 100%;
-      padding: 14px;
-      margin: 9px 0;
-      border: 1px solid #dfc8b7;
-      border-radius: 8px;
-      outline: none;
-      font-size: 14px;
-    }
+.tagline {
+  color: #a18b7a;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin: 5px 0 28px;
+  text-transform: uppercase;
+}
 
-    input:focus {
-      border-color: #a77b5b;
-    }
+h2 {
+  color: #654630;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  margin-bottom: 8px;
+}
 
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 15px;
-      border: none;
-      border-radius: 8px;
-      background: #8b6248;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-    }
+.description {
+  color: #988477;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
 
-    button:hover {
-      background: #68452f;
-    }
+.input-group {
+  position: relative;
+  margin-bottom: 14px;
+}
 
-    .google {
-      background: white;
-      color: #444;
-      border: 1px solid #dfc8b7;
-    }
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #e4d3c5;
+  background: #fffaf6;
+  border-radius: 7px;
+  outline: none;
+  font-size: 13px;
+  font-family: inherit;
+  transition: .3s;
+}
 
-    .google:hover {
-      background: #f4eae2;
-    }
+input:focus {
+  border-color: #96704f;
+  box-shadow: 0 0 0 3px rgba(150,112,79,.10);
+}
 
-    #message {
-      margin-top: 15px;
-      font-size: 13px;
-      color: #8b6248;
-      overflow-wrap: anywhere;
-    }
+.password-input {
+  padding-right: 65px;
+}
 
-    .login {
-      margin-top: 22px;
-      font-size: 14px;
-      color: #806b5c;
-    }
+.toggle {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #98765e;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: auto;
+  margin: 0;
+  padding: 5px;
+}
 
-    a {
-      color: #8b6248;
-      font-weight: bold;
-      text-decoration: none;
-    }
-  </style>
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 7px;
+  background: #80583e;
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #60412e;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #b29d8c;
+  font-size: 11px;
+  margin: 22px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  background: #eadfd5;
+  flex: 1;
+}
+
+.google {
+  background: white;
+  color: #654630;
+  border: 1px solid #dfcbbb;
+  letter-spacing: .5px;
+}
+
+.google:hover {
+  background: #f8eee6;
+}
+
+#message {
+  margin-top: 17px;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  min-height: 18px;
+}
+
+.login {
+  margin-top: 24px;
+  color: #927d6d;
+  font-size: 12px;
+}
+
+a {
+  color: #80583e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.terms {
+  color: #aa998c;
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+@media(max-width:480px) {
+  .container {
+    padding: 35px 23px;
+  }
+
+  .logo {
+    font-size: 34px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="container">
-    <h1>Luxeaura Jewels</h1>
-    <p class="subtitle">Create your account and discover elegance.</p>
+<div class="container">
 
-    <form id="signupForm">
-      <input type="text" id="name" placeholder="Full Name" required>
+  <div class="logo">Luxeaura Jewels</div>
+  <p class="tagline">Elegance in Every Detail</p>
 
-      <input type="email" id="email" placeholder="Email Address" required>
+  <h2>Create Your Account</h2>
+  <p class="description">
+    Join us and discover timeless elegance.
+  </p>
 
-      <input type="password" id="password"
-        placeholder="Password (at least 6 characters)"
-        minlength="6" required>
+  <form id="signupForm">
 
-      <button type="submit" id="signupBtn">CREATE ACCOUNT</button>
-    </form>
+    <div class="input-group">
+      <input
+        type="text"
+        id="name"
+        placeholder="Full Name"
+        autocomplete="name"
+        maxlength="80"
+        required>
+    </div>
 
-    <button class="google" id="googleBtn" type="button">
-      Sign Up with Google
+    <div class="input-group">
+      <input
+        type="email"
+        id="email"
+        placeholder="Email Address"
+        autocomplete="email"
+        required>
+    </div>
+
+    <div class="input-group">
+      <input
+        type="password"
+        id="password"
+        class="password-input"
+        placeholder="Create Password (minimum 6 characters)"
+        autocomplete="new-password"
+        minlength="6"
+        required>
+      <button type="button" class="toggle" data-target="password">
+        SHOW
+      </button>
+    </div>
+
+    <div class="input-group">
+      <input
+        type="password"
+        id="confirmPassword"
+        class="password-input"
+        placeholder="Confirm Password"
+        autocomplete="new-password"
+        required>
+      <button type="button" class="toggle" data-target="confirmPassword">
+        SHOW
+      </button>
+    </div>
+
+    <button type="submit" id="signupBtn">
+      CREATE ACCOUNT
     </button>
 
-    <p id="message" role="status"></p>
+  </form>
 
-    <p class="login">
-      Already have an account?
-      <a href="#" id="loginLink">Sign In</a>
-    </p>
-  </div>
+  <div class="divider">OR CONTINUE WITH</div>
 
-  <script type="module" src="./script.js"></script>
+  <button type="button" class="google" id="googleBtn">
+    Continue with Google
+  </button>
+
+  <p id="message" role="status" aria-live="polite"></p>
+
+  <p class="login">
+    Already have an account?
+    <a href="login.html">Sign In</a>
+  </p>
+
+  <p class="terms">
+    By creating an account, you agree to our website's
+    terms and privacy policy.
+  </p>
+
+</div>
+
+<script type="module" src="./script.js"></script>
 
 </body>
 </html>
