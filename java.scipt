@@ -9,7 +9,7 @@ import {
   updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-// LUXEAURA FIREBASE CONFIGURATION
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
   apiKey: "AIzaSyDuBPlmE7erUUx7hQ9SZBYHAzQCcyvZ7bI",
   authDomain: "luxeaura-708ac.firebaseapp.com",
@@ -20,46 +20,124 @@ const firebaseConfig = {
   measurementId: "G-ZWG8ZPNH77"
 };
 
+// INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
 
-const message = document.getElementById("message");
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({
+  prompt: "select_account"
+});
+
+// ELEMENTS
 const signupForm = document.getElementById("signupForm");
 const signupBtn = document.getElementById("signupBtn");
 const googleBtn = document.getElementById("googleBtn");
+const message = document.getElementById("message");
+
+// PASSWORD VISIBILITY
+document.querySelectorAll(".toggle").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.target);
+
+    input.type = input.type === "password"
+      ? "text"
+      : "password";
+
+    button.textContent =
+      input.type === "password" ? "SHOW" : "HIDE";
+  });
+});
+
+// FIREBASE ERROR MESSAGES
+function getErrorMessage(error) {
+  const errors = {
+    "auth/email-already-in-use":
+      "This email is already registered. Please sign in.",
+
+    "auth/invalid-email":
+      "Please enter a valid email address.",
+
+    "auth/weak-password":
+      "Your password is too weak. Use at least 6 characters.",
+
+    "auth/network-request-failed":
+      "Network error. Please check your internet connection.",
+
+    "auth/popup-closed-by-user":
+      "Google sign-up was cancelled.",
+
+    "auth/popup-blocked":
+      "Your browser blocked the Google pop-up. Allow pop-ups and try again.",
+
+    "auth/unauthorized-domain":
+      "This website domain is not authorized in Firebase.",
+
+    "auth/operation-not-allowed":
+      "This sign-in method is not enabled in Firebase."
+  };
+
+  return errors[error.code] ||
+    "Something went wrong. Please try again.";
+}
 
 // EMAIL SIGN UP
-signupForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
+signupForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
+  const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+  if (!name) {
+    message.textContent = "Please enter your full name.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent =
+      "Password must contain at least 6 characters.";
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    message.textContent = "Passwords do not match.";
+    return;
+  }
 
   try {
     signupBtn.disabled = true;
-    message.textContent = "Creating account...";
+    googleBtn.disabled = true;
+    message.textContent = "Creating your account...";
 
-    const result = await createUserWithEmailAndPassword(
-      auth, email, password
+    const credential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
     );
 
-    await updateProfile(result.user, {
+    await updateProfile(credential.user, {
       displayName: name
     });
 
-    message.textContent = "Welcome to Luxeaura Jewels! Account created.";
+    message.textContent =
+      "Welcome to Luxeaura Jewels! Your account is ready.";
 
     signupForm.reset();
 
-    // Optional: redirect to your landing page
-    // window.location.href = "/home.html";
+    setTimeout(() => {
+      window.location.href = "home.html";
+    }, 1500);
 
   } catch (error) {
-    message.textContent = error.message;
+    console.error(error);
+    message.textContent = getErrorMessage(error);
+
   } finally {
     signupBtn.disabled = false;
+    googleBtn.disabled = false;
   }
 });
 
@@ -67,21 +145,25 @@ signupForm.addEventListener("submit", async (e) => {
 googleBtn.addEventListener("click", async () => {
   try {
     googleBtn.disabled = true;
+    signupBtn.disabled = true;
+
     message.textContent = "Connecting to Google...";
 
-    await signInWithPopup(auth, provider);
+    const result = await signInWithPopup(auth, provider);
 
-    message.textContent = "Google account connected successfully!";
+    message.textContent =
+      `Welcome to Luxeaura Jewels, ${result.user.displayName || "Customer"}!`;
+
+    setTimeout(() => {
+      window.location.href = "home.html";
+    }, 1500);
 
   } catch (error) {
-    message.textContent = error.message;
+    console.error(error);
+    message.textContent = getErrorMessage(error);
+
   } finally {
     googleBtn.disabled = false;
+    signupBtn.disabled = false;
   }
-});
-
-// SIGN IN LINK
-document.getElementById("loginLink").addEventListener("click", (e) => {
-  e.preventDefault();
-  message.textContent = "Please create a sign-in page.";
 });
