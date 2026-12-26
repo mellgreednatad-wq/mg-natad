@@ -4,10 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Luxeaura Jewels | Timeless Elegance</title>
-
-    <link rel="stylesheet" href="style.css">
+    <title>Sign Up | Luxeaura Jewels</title>
 
     <style>
         * {
@@ -17,245 +14,184 @@
             font-family: Georgia, serif;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
-            background: #faf7f2;
-            color: #493a2a;
+            min-height: 100vh;
+            background: #f5efe5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
         }
 
-        header {
+        .container {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 22px 7%;
+            width: 950px;
+            min-height: 650px;
             background: white;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px #00000010;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px #00000020;
         }
 
-        .logo {
-            color: #a47b43;
-            font-size: 24px;
-            letter-spacing: 3px;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #594832;
-            font-size: 14px;
-        }
-
-        nav a:hover {
-            color: #b18a53;
-        }
-
-        .account {
-            background: #b18a53;
-            color: white;
-            padding: 11px 18px;
-            border-radius: 4px;
-        }
-
-        .cart-link {
-            cursor: pointer;
-        }
-
-        .hero {
-            min-height: 620px;
-            display: flex;
-            align-items: center;
-            padding: 80px 10%;
+        .image-section {
+            width: 45%;
             background:
-                linear-gradient(90deg, #21180e99, #21180e20),
-                url("https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1600");
+                linear-gradient(#21180e55, #21180e55),
+                url("https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1000");
             background-size: cover;
             background-position: center;
-            color: white;
-        }
-
-        .hero-content {
-            max-width: 550px;
-        }
-
-        .hero h1 {
-            font-size: 58px;
-            margin-bottom: 20px;
-            line-height: 1.2;
-        }
-
-        .hero p {
-            font-size: 17px;
-            line-height: 1.8;
-            margin-bottom: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #b18a53;
-            color: white;
-            padding: 15px 30px;
-            text-decoration: none;
-            letter-spacing: 2px;
-            border-radius: 3px;
-        }
-
-        .btn:hover {
-            background: #80613c;
-        }
-
-        section {
-            padding: 85px 8%;
-            text-align: center;
-        }
-
-        .section-title {
-            font-size: 36px;
-            color: #80613c;
-            margin-bottom: 15px;
-        }
-
-        .section-description {
-            color: #8b8175;
-            margin-bottom: 45px;
-        }
-
-        .products {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-        }
-
-        .product {
-            background: white;
-            padding-bottom: 25px;
-            box-shadow: 0 5px 20px #00000010;
-            transition: .3s;
-        }
-
-        .product:hover {
-            transform: translateY(-7px);
-        }
-
-        .product img {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-        }
-
-        .product h3 {
-            margin: 20px 0 10px;
-            color: #725535;
-        }
-
-        .price {
-            color: #a47b43;
-            font-size: 19px;
-            margin-bottom: 18px;
-        }
-
-        .product button {
-            background: #b18a53;
-            color: white;
-            border: none;
-            padding: 12px 22px;
-            cursor: pointer;
-            margin: 4px;
-        }
-
-        .product button:hover {
-            background: #80613c;
-        }
-
-        .about {
-            background: #eee5d8;
-            line-height: 1.9;
-        }
-
-        .about p {
-            max-width: 750px;
-            margin: auto;
-        }
-
-        .contact {
-            background: white;
-            line-height: 2;
-        }
-
-        .cart-section {
-            background: #f1e8dc;
-        }
-
-        #cartItems {
-            max-width: 700px;
-            margin: auto;
-            text-align: left;
-        }
-
-        .cart-item {
-            background: white;
-            padding: 15px;
-            margin: 10px 0;
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-        }
-
-        .remove-btn {
-            background: #80613c;
+            text-align: center;
             color: white;
-            border: none;
-            padding: 8px 12px;
-            cursor: pointer;
         }
 
-        #cartTotal {
-            margin-top: 20px;
-            font-size: 22px;
-            color: #80613c;
+        .image-section h1 {
+            font-size: 38px;
+            letter-spacing: 5px;
         }
 
-        #userStatus {
-            color: #80613c;
+        .image-section h2 {
+            letter-spacing: 10px;
+            margin: 10px 0 20px;
+        }
+
+        .image-section p {
+            font-style: italic;
+        }
+
+        .form-section {
+            width: 55%;
+            padding: 40px 55px;
+        }
+
+        .back {
+            color: #a47b43;
+            text-decoration: none;
             font-size: 13px;
         }
 
-        footer {
-            background: #493a2a;
-            color: white;
-            padding: 30px;
-            text-align: center;
-            line-height: 2;
+        .form-content {
+            margin-top: 35px;
         }
 
-        @media(max-width: 800px) {
-            header {
+        .form-content h1 {
+            color: #80613c;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #765a38;
+            font-size: 14px;
+            margin: 16px 0 8px;
+        }
+
+        input:not([type="checkbox"]) {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ded3c3;
+            border-radius: 5px;
+            outline: none;
+            background: #fffdf9;
+        }
+
+        input:focus {
+            border-color: #b18a53;
+        }
+
+        .password-box {
+            display: flex;
+            gap: 5px;
+        }
+
+        .password-box input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .password-box button {
+            border: none;
+            background: #eee5d8;
+            color: #80613c;
+            padding: 0 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .terms {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 20px 0;
+            color: #777;
+            font-size: 12px;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 15px;
+            background: #b18a53;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .signup-btn:hover {
+            background: #80613c;
+        }
+
+        #message {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .login-text {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin-top: 22px;
+        }
+
+        .login-text a {
+            color: #a47b43;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #aaa;
+            font-size: 11px;
+        }
+
+        @media(max-width: 700px) {
+            .container {
                 flex-direction: column;
-                gap: 18px;
+                width: 100%;
             }
 
-            nav {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 14px;
+            .image-section {
+                width: 100%;
+                min-height: 200px;
             }
 
-            .hero h1 {
-                font-size: 40px;
-            }
-
-            .products {
-                grid-template-columns: 1fr;
+            .form-section {
+                width: 100%;
+                padding: 30px 25px;
             }
         }
     </style>
@@ -263,188 +199,84 @@
 
 <body>
 
-<!-- NAVIGATION -->
-<header>
+<div class="container">
 
-    <div class="logo">LUXEAURA JEWELS</div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#collection">Collection</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <a href="#cart" class="cart-link">
-            Cart (<span id="cartCount">0</span>)
-        </a>
-
-        <a href="signup.html" class="account" id="accountLink">
-            Sign Up
-        </a>
-
-        <span id="userStatus"></span>
-    </nav>
-
-</header>
-
-<!-- HERO -->
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <h1>Elegance in Every Detail</h1>
-
-        <p>
-            Discover timeless jewelry designed to celebrate
-            your beauty, confidence, and unforgettable moments.
-            Every piece tells a story of elegance.
-        </p>
-
-        <a href="#collection" class="btn">
-            SHOP COLLECTION
-        </a>
-
+    <!-- LEFT IMAGE -->
+    <div class="image-section">
+        <div>
+            <h1>LUXEAURA</h1>
+            <h2>JEWELS</h2>
+            <p>Elegance in Every Detail</p>
+        </div>
     </div>
 
-</section>
+    <!-- SIGN UP FORM -->
+    <div class="form-section">
 
-<!-- PRODUCTS -->
-<section id="collection">
+        <a href="index.html" class="back">
+            ← Back to Home
+        </a>
 
-    <h2 class="section-title">
-        Our Exclusive Collection
-    </h2>
+        <div class="form-content">
 
-    <p class="section-description">
-        Discover beautiful jewelry for every special occasion.
-    </p>
+            <h1>Create Account</h1>
 
-    <div class="products">
+            <p class="subtitle">
+                Join Luxeaura and discover timeless elegance.
+            </p>
 
-        <div class="product">
+            <form id="signupForm">
 
-            <img
-                src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600"
-                alt="Golden Elegance Necklace">
+                <label>Full Name</label>
+                <input type="text" id="fullname"
+                    placeholder="Enter your full name" required>
 
-            <h3>Golden Elegance</h3>
+                <label>Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
 
-            <p class="price">₱899</p>
+                <label>Password</label>
 
-            <button onclick="addToCart('Golden Elegance',899)">
-                ADD TO CART
-            </button>
+                <div class="password-box">
+                    <input type="password" id="password"
+                        placeholder="Create a password"
+                        minlength="8" required>
 
-            <button onclick="buyProduct('Golden Elegance',899)">
-                BUY NOW
-            </button>
+                    <button type="button" id="togglePassword">
+                        Show
+                    </button>
+                </div>
 
-        </div>
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                    placeholder="Confirm your password" required>
 
-        <div class="product">
+                <div class="terms">
+                    <input type="checkbox" id="terms" required>
+                    <span>I agree to the Terms and Conditions.</span>
+                </div>
 
-            <img
-                src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600"
-                alt="Heart of Love Necklace">
+                <button type="submit" class="signup-btn" id="submitBtn">
+                    CREATE ACCOUNT
+                </button>
 
-            <h3>Heart of Love</h3>
+                <p id="message"></p>
 
-            <p class="price">₱1,099</p>
+            </form>
 
-            <button onclick="addToCart('Heart of Love',1099)">
-                ADD TO CART
-            </button>
+            <p class="login-text">
+                Already have an account?
+                <a href="login.html">Sign In</a>
+            </p>
 
-            <button onclick="buyProduct('Heart of Love',1099)">
-                BUY NOW
-            </button>
-
-        </div>
-
-        <div class="product">
-
-            <img
-                src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600"
-                alt="Classic Charm Necklace">
-
-            <h3>Classic Charm</h3>
-
-            <p class="price">₱1,299</p>
-
-            <button onclick="addToCart('Classic Charm',1299)">
-                ADD TO CART
-            </button>
-
-            <button onclick="buyProduct('Classic Charm',1299)">
-                BUY NOW
-            </button>
+            <div class="footer">
+                © 2026 Luxeaura Jewels. All Rights Reserved.
+            </div>
 
         </div>
-
     </div>
 
-</section>
-
-<!-- SHOPPING CART -->
-<section class="cart-section" id="cart">
-
-    <h2 class="section-title">Your Shopping Cart</h2>
-
-    <p class="section-description">
-        Your selected Luxeaura jewelry pieces.
-    </p>
-
-    <div id="cartItems">
-        <p>Your cart is currently empty.</p>
-    </div>
-
-    <h3 id="cartTotal">Total: ₱0</h3>
-
-    <br>
-
-    <button class="btn" onclick="checkout()">
-        PROCEED TO CHECKOUT
-    </button>
-
-</section>
-
-<!-- ABOUT -->
-<section class="about" id="about">
-
-    <h2 class="section-title">About Luxeaura Jewels</h2>
-
-    <p>
-        Luxeaura Jewels is a jewelry brand dedicated to
-        timeless beauty and elegance. We believe every piece
-        of jewelry tells a story and makes every moment more
-        memorable. Our collection is designed for people who
-        appreciate beauty, sophistication, and style.
-    </p>
-
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-
-    <h2 class="section-title">Contact Us</h2>
-
-    <p>Have questions? We would love to hear from you.</p>
-
-    <p>Email: luxeaura@example.com</p>
-
-    <p>Thank you for choosing Luxeaura Jewels!</p>
-
-</section>
-
-<!-- FOOTER -->
-<footer>
-
-    <h3>LUXEAURA JEWELS</h3>
-
-    <p>Elegance in Every Detail.</p>
-
-    <p>© 2026 Luxeaura Jewels. All Rights Reserved.</p>
-
-</footer>
+</div>
 
 <script type="module" src="script.js"></script>
 
