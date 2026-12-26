@@ -27,14 +27,37 @@ const auth = getAuth(app);
 // HTML ELEMENTS
 const signupForm = document.getElementById("signupForm");
 const googleBtn = document.getElementById("googleBtn");
+const createBtn = document.getElementById("createBtn");
 const message = document.getElementById("message");
 
 function showMessage(text, success = false) {
   message.textContent = text;
-  message.style.color = success ? "green" : "red";
+  message.style.color = success ? "#287a43" : "#c0392b";
 }
 
-// EMAIL REGISTRATION
+// FRIENDLY FIREBASE ERRORS
+function getErrorMessage(error) {
+  switch (error.code) {
+    case "auth/email-already-in-use":
+      return "This email already has an account. Please sign in.";
+    case "auth/invalid-email":
+      return "Please enter a valid email address.";
+    case "auth/weak-password":
+      return "Your password is too weak. Use at least 6 characters.";
+    case "auth/popup-closed-by-user":
+      return "Google sign-in was cancelled.";
+    case "auth/popup-blocked":
+      return "Your browser blocked the Google sign-in popup.";
+    case "auth/unauthorized-domain":
+      return "This website domain is not authorized in Firebase.";
+    case "auth/network-request-failed":
+      return "Network error. Please check your internet connection.";
+    default:
+      return error.message || "Something went wrong. Please try again.";
+  }
+}
+
+// EMAIL AND PASSWORD SIGN-UP
 signupForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -65,6 +88,7 @@ signupForm.addEventListener("submit", async (e) => {
   }
 
   try {
+    createBtn.disabled = true;
     showMessage("Creating your account...", true);
 
     const result = await createUserWithEmailAndPassword(
@@ -77,22 +101,31 @@ signupForm.addEventListener("submit", async (e) => {
       displayName: fullName
     });
 
-    showMessage("Welcome to Luxeaura Jewels! Account created successfully.", true);
+    showMessage(
+      "Welcome to Luxeaura Jewels! Your account was created successfully.",
+      true
+    );
 
     signupForm.reset();
 
+    setTimeout(() => {
+      window.location.href = "/";
+    }, 2000);
+
   } catch (error) {
-    showMessage(error.message);
+    showMessage(getErrorMessage(error));
+  } finally {
+    createBtn.disabled = false;
   }
 });
 
 // GOOGLE SIGN-IN
 googleBtn.addEventListener("click", async () => {
   try {
-    const provider = new GoogleAuthProvider();
-
+    googleBtn.disabled = true;
     showMessage("Connecting to Google...", true);
 
+    const provider = new GoogleAuthProvider();
     const result = await signInWithPopup(auth, provider);
 
     showMessage(
@@ -102,10 +135,12 @@ googleBtn.addEventListener("click", async () => {
     );
 
     setTimeout(() => {
-      window.location.href = "index.html";
+      window.location.href = "/";
     }, 1500);
 
   } catch (error) {
-    showMessage(error.message);
+    showMessage(getErrorMessage(error));
+  } finally {
+    googleBtn.disabled = false;
   }
 });
