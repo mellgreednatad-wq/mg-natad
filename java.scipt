@@ -1,0 +1,540 @@
+
+// ===================================
+// FIREBASE IMPORTS
+// ===================================
+
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  sendEmailVerification
+} from
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+
+// ===================================
+// FIREBASE CONFIGURATION
+// ===================================
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDuBPlmE7erUUx7hQ9SZBYHAzQCcyvZ7bI",
+  authDomain: "luxeaura-708ac.firebaseapp.com",
+  projectId: "luxeaura-708ac",
+  storageBucket: "luxeaura-708ac.firebasestorage.app",
+  messagingSenderId: "448306435177",
+  appId: "1:448306435177:web:b3c39e4629cd8d335fbef8",
+  measurementId: "G-ZWG8ZPNH77"
+};
+
+
+// ===================================
+// INITIALIZE FIREBASE
+// ===================================
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+
+// ===================================
+// MOBILE NAVIGATION
+// ===================================
+
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+
+if (menuToggle && navMenu) {
+
+  menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("open");
+  });
+
+  navMenu.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+      navMenu.classList.remove("open");
+    });
+
+  });
+
+}
+
+
+// ===================================
+// BUY PRODUCT
+// ===================================
+
+function buyProduct(productName) {
+
+  const product = encodeURIComponent(productName);
+
+  window.location.href =
+    "signup.html?product=" + product;
+
+}
+
+window.buyProduct = buyProduct;
+
+
+// ===================================
+// SCROLL ANIMATION
+// ===================================
+
+const revealElements =
+  document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const observer = new IntersectionObserver(
+    entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("show");
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.15
+    }
+  );
+
+  revealElements.forEach(element => {
+    observer.observe(element);
+  });
+
+} else {
+
+  revealElements.forEach(element => {
+    element.classList.add("show");
+  });
+
+}
+
+
+// ===================================
+// SELECTED PRODUCT
+// ===================================
+
+const selectedProduct =
+  new URLSearchParams(window.location.search)
+    .get("product");
+
+const productMessage =
+  document.getElementById("selectedProduct");
+
+if (selectedProduct && productMessage) {
+
+  productMessage.textContent =
+    "You selected: " + selectedProduct;
+
+}
+
+
+// ===================================
+// FIREBASE SIGN-UP
+// ===================================
+
+const signupForm =
+  document.getElementById("signupForm");
+
+if (signupForm) {
+
+  signupForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const fullName =
+      document.getElementById("fullName").value.trim();
+
+    const email =
+      document.getElementById("email").value.trim();
+
+    const password =
+      document.getElementById("password").value;
+
+    const confirmPassword =
+      document.getElementById("confirmPassword").value;
+
+    const message =
+      document.getElementById("message");
+
+    const submitButton =
+      signupForm.querySelector('button[type="submit"]');
+
+
+    // CHECK PASSWORD
+    if (password !== confirmPassword) {
+
+      message.textContent =
+        "Passwords do not match.";
+
+      return;
+
+    }
+
+
+    if (password.length < 6) {
+
+      message.textContent =
+        "Password must be at least 6 characters.";
+
+      return;
+
+    }
+
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Creating Account...";
+
+    message.textContent = "";
+
+
+    try {
+
+      // CREATE FIREBASE ACCOUNT
+      const userCredential =
+        await createUserWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+
+      // SAVE CUSTOMER NAME
+      await updateProfile(userCredential.user, {
+        displayName: fullName
+      });
+
+
+      // SEND EMAIL VERIFICATION
+      await sendEmailVerification(
+        userCredential.user
+      );
+
+
+      message.textContent =
+        "Account created successfully! Please verify your email.";
+
+
+      signupForm.reset();
+
+
+    } catch (error) {
+
+      const errorMessages = {
+
+        "auth/email-already-in-use":
+          "This email already has an account.",
+
+        "auth/invalid-email":
+          "Please enter a valid email.",
+
+        "auth/weak-password":
+          "Please choose a stronger password.",
+
+        "auth/operation-not-allowed":
+          "Please enable Email/Password in Firebase Authentication.",
+
+        "auth/network-request-failed":
+          "Check your internet connection."
+
+      };
+
+
+      message.textContent =
+        errorMessages[error.code] ||
+        "Something went wrong. Please try again.";
+
+      console.error(error);
+
+
+    } finally {
+
+      submitButton.disabled = false;
+      submitButton.textContent = "Create Account";
+
+    }
+
+  });
+
+}
+
+// ===================================
+// FIREBASE IMPORTS
+// ===================================
+
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  sendEmailVerification
+} from
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+
+// ===================================
+// FIREBASE CONFIGURATION
+// ===================================
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDuBPlmE7erUUx7hQ9SZBYHAzQCcyvZ7bI",
+  authDomain: "luxeaura-708ac.firebaseapp.com",
+  projectId: "luxeaura-708ac",
+  storageBucket: "luxeaura-708ac.firebasestorage.app",
+  messagingSenderId: "448306435177",
+  appId: "1:448306435177:web:b3c39e4629cd8d335fbef8",
+  measurementId: "G-ZWG8ZPNH77"
+};
+
+
+// ===================================
+// INITIALIZE FIREBASE
+// ===================================
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+
+// ===================================
+// MOBILE NAVIGATION
+// ===================================
+
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+
+if (menuToggle && navMenu) {
+
+  menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("open");
+  });
+
+  navMenu.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+      navMenu.classList.remove("open");
+    });
+
+  });
+
+}
+
+
+// ===================================
+// BUY PRODUCT
+// ===================================
+
+function buyProduct(productName) {
+
+  const product = encodeURIComponent(productName);
+
+  window.location.href =
+    "signup.html?product=" + product;
+
+}
+
+window.buyProduct = buyProduct;
+
+
+// ===================================
+// SCROLL ANIMATION
+// ===================================
+
+const revealElements =
+  document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const observer = new IntersectionObserver(
+    entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("show");
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.15
+    }
+  );
+
+  revealElements.forEach(element => {
+    observer.observe(element);
+  });
+
+} else {
+
+  revealElements.forEach(element => {
+    element.classList.add("show");
+  });
+
+}
+
+
+// ===================================
+// SELECTED PRODUCT
+// ===================================
+
+const selectedProduct =
+  new URLSearchParams(window.location.search)
+    .get("product");
+
+const productMessage =
+  document.getElementById("selectedProduct");
+
+if (selectedProduct && productMessage) {
+
+  productMessage.textContent =
+    "You selected: " + selectedProduct;
+
+}
+
+
+// ===================================
+// FIREBASE SIGN-UP
+// ===================================
+
+const signupForm =
+  document.getElementById("signupForm");
+
+if (signupForm) {
+
+  signupForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const fullName =
+      document.getElementById("fullName").value.trim();
+
+    const email =
+      document.getElementById("email").value.trim();
+
+    const password =
+      document.getElementById("password").value;
+
+    const confirmPassword =
+      document.getElementById("confirmPassword").value;
+
+    const message =
+      document.getElementById("message");
+
+    const submitButton =
+      signupForm.querySelector('button[type="submit"]');
+
+
+    // CHECK PASSWORD
+    if (password !== confirmPassword) {
+
+      message.textContent =
+        "Passwords do not match.";
+
+      return;
+
+    }
+
+
+    if (password.length < 6) {
+
+      message.textContent =
+        "Password must be at least 6 characters.";
+
+      return;
+
+    }
+
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Creating Account...";
+
+    message.textContent = "";
+
+
+    try {
+
+      // CREATE FIREBASE ACCOUNT
+      const userCredential =
+        await createUserWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+
+      // SAVE CUSTOMER NAME
+      await updateProfile(userCredential.user, {
+        displayName: fullName
+      });
+
+
+      // SEND EMAIL VERIFICATION
+      await sendEmailVerification(
+        userCredential.user
+      );
+
+
+      message.textContent =
+        "Account created successfully! Please verify your email.";
+
+
+      signupForm.reset();
+
+
+    } catch (error) {
+
+      const errorMessages = {
+
+        "auth/email-already-in-use":
+          "This email already has an account.",
+
+        "auth/invalid-email":
+          "Please enter a valid email.",
+
+        "auth/weak-password":
+          "Please choose a stronger password.",
+
+        "auth/operation-not-allowed":
+          "Please enable Email/Password in Firebase Authentication.",
+
+        "auth/network-request-failed":
+          "Check your internet connection."
+
+      };
+
+
+      message.textContent =
+        errorMessages[error.code] ||
+        "Something went wrong. Please try again.";
+
+      console.error(error);
+
+
+    } finally {
+
+      submitButton.disabled = false;
+      submitButton.textContent = "Create Account";
+
+    }
+
+  });
+
+}
