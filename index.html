@@ -102,10 +102,10 @@ body {
     color: #ddd0c0;
 }
 
-/* FORM SIDE */
+/* RIGHT FORM */
 
 .form-side {
-    padding: 55px 60px;
+    padding: 45px 60px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -133,7 +133,7 @@ body {
     font-size: 43px;
     font-weight: 500;
     text-align: center;
-    margin: 35px 0 8px;
+    margin: 25px 0 8px;
     color: var(--dark);
 }
 
@@ -141,11 +141,13 @@ body {
     text-align: center;
     color: #8b8075;
     font-size: 11px;
-    margin-bottom: 28px;
+    margin-bottom: 25px;
 }
 
+/* INPUTS */
+
 .form-group {
-    margin-bottom: 17px;
+    margin-bottom: 15px;
 }
 
 .form-group label {
@@ -159,7 +161,7 @@ body {
 
 .form-group input {
     width: 100%;
-    padding: 14px;
+    padding: 13px;
     border: 1px solid #ded3c5;
     background: transparent;
     outline: none;
@@ -178,7 +180,7 @@ body {
     display: flex;
     align-items: flex-start;
     gap: 9px;
-    margin: 8px 0 22px;
+    margin: 8px 0 20px;
     font-size: 10px;
     color: #81766b;
     line-height: 1.7;
@@ -189,11 +191,11 @@ body {
     margin-top: 3px;
 }
 
-/* BUTTON */
+/* CREATE BUTTON */
 
 .create-btn {
     width: 100%;
-    padding: 16px;
+    padding: 15px;
     border: 1px solid var(--gold);
     background: var(--gold);
     color: var(--dark);
@@ -211,9 +213,58 @@ body {
     color: var(--gold);
 }
 
-.create-btn:disabled {
+.create-btn:disabled,
+.google-btn:disabled {
     opacity: .6;
     cursor: not-allowed;
+}
+
+/* DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    color: #998b7c;
+    font-size: 10px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ded3c5;
+}
+
+/* GOOGLE BUTTON */
+
+.google-btn {
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    border: 1px solid #ded3c5;
+    color: var(--brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.google-btn img {
+    width: 18px;
+    height: 18px;
+}
+
+.google-btn:hover {
+    background: var(--cream);
+    border-color: var(--gold);
 }
 
 /* MESSAGE */
@@ -221,15 +272,16 @@ body {
 #message {
     text-align: center;
     font-size: 11px;
-    margin-top: 15px;
+    margin-top: 12px;
     color: #8a7045;
+    line-height: 1.6;
 }
 
 /* SIGN IN */
 
 .signin {
     text-align: center;
-    margin-top: 25px;
+    margin-top: 20px;
     font-size: 11px;
     color: #8b8075;
 }
@@ -246,7 +298,7 @@ body {
 
 .back-home {
     text-align: center;
-    margin-top: 20px;
+    margin-top: 18px;
 }
 
 .back-home a {
@@ -272,7 +324,7 @@ body {
     }
 
     .image-side {
-        min-height: 300px;
+        min-height: 280px;
     }
 
     .image-content {
@@ -298,12 +350,14 @@ body {
     <!-- LEFT IMAGE -->
     <div class="image-side">
 
-        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=85"
-        alt="Elegant jewelry">
+        <img
+        src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=85"
+        alt="Elegant jewelry collection">
 
         <div class="image-overlay"></div>
 
         <div class="image-content">
+
             <small>Discover Your Inner Elegance</small>
 
             <h1>Beauty is in<br>Every Detail.</h1>
@@ -312,8 +366,8 @@ body {
                 Celebrate your beauty with timeless jewelry
                 designed to make every moment unforgettable.
             </p>
-        </div>
 
+        </div>
     </div>
 
     <!-- RIGHT FORM -->
@@ -334,39 +388,43 @@ body {
         <form id="signupForm">
 
             <div class="form-group">
-                <label>Full Name</label>
+                <label for="fullName">Full Name</label>
                 <input
                     type="text"
                     id="fullName"
                     placeholder="Enter your full name"
+                    autocomplete="name"
                     required>
             </div>
 
             <div class="form-group">
-                <label>Email Address</label>
+                <label for="email">Email Address</label>
                 <input
                     type="email"
                     id="email"
                     placeholder="Enter your email"
+                    autocomplete="email"
                     required>
             </div>
 
             <div class="form-group">
-                <label>Password</label>
+                <label for="password">Password</label>
                 <input
                     type="password"
                     id="password"
                     placeholder="Create a password"
                     minlength="8"
+                    autocomplete="new-password"
                     required>
             </div>
 
             <div class="form-group">
-                <label>Confirm Password</label>
+                <label for="confirmPassword">Confirm Password</label>
                 <input
                     type="password"
                     id="confirmPassword"
                     placeholder="Confirm your password"
+                    autocomplete="new-password"
                     required>
             </div>
 
@@ -383,9 +441,23 @@ body {
                 CREATE ACCOUNT
             </button>
 
-            <p id="message"></p>
-
         </form>
+
+        <div class="divider">
+            <span>OR</span>
+        </div>
+
+        <button type="button" id="googleBtn" class="google-btn">
+
+            <img
+            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+            alt="Google">
+
+            CONTINUE WITH GOOGLE
+
+        </button>
+
+        <p id="message" role="status" aria-live="polite"></p>
 
         <div class="signin">
             Already have an account?
