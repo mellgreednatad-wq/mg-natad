@@ -2,199 +2,293 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up | Luxeaura Jewels</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Georgia, serif;
-        }
+<title>Sign Up | Luxeaura Jewels</title>
 
-        body {
-            min-height: 100vh;
-            background: #f5efe5;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 25px;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-        .container {
-            display: flex;
-            width: 950px;
-            min-height: 650px;
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 15px 40px #00000020;
-        }
+<style>
+:root {
+    --dark: #211a16;
+    --brown: #382a21;
+    --gold: #c6a56b;
+    --cream: #f5eee3;
+    --white: #fffaf3;
+}
 
-        .image-section {
-            width: 45%;
-            background:
-                linear-gradient(#21180e55, #21180e55),
-                url("https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1000");
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: white;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .image-section h1 {
-            font-size: 38px;
-            letter-spacing: 5px;
-        }
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
 
-        .image-section h2 {
-            letter-spacing: 10px;
-            margin: 10px 0 20px;
-        }
+/* MAIN CONTAINER */
 
-        .image-section p {
-            font-style: italic;
-        }
+.container {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--white);
+    box-shadow: 0 20px 60px #211a1620;
+}
 
-        .form-section {
-            width: 55%;
-            padding: 40px 55px;
-        }
+/* LEFT IMAGE */
 
-        .back {
-            color: #a47b43;
-            text-decoration: none;
-            font-size: 13px;
-        }
+.image-side {
+    position: relative;
+    background: var(--dark);
+    min-height: 650px;
+    overflow: hidden;
+}
 
-        .form-content {
-            margin-top: 35px;
-        }
+.image-side img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    object-fit: cover;
+    opacity: .75;
+}
 
-        .form-content h1 {
-            color: #80613c;
-            font-size: 34px;
-            margin-bottom: 10px;
-        }
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        #211a16 0%,
+        transparent 75%
+    );
+}
 
-        .subtitle {
-            color: #999;
-            font-size: 14px;
-            margin-bottom: 25px;
-        }
+.image-content {
+    position: absolute;
+    bottom: 55px;
+    left: 45px;
+    right: 35px;
+    color: var(--cream);
+}
 
-        label {
-            display: block;
-            color: #765a38;
-            font-size: 14px;
-            margin: 16px 0 8px;
-        }
+.image-content small {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 10px;
+    text-transform: uppercase;
+}
 
-        input:not([type="checkbox"]) {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #ded3c3;
-            border-radius: 5px;
-            outline: none;
-            background: #fffdf9;
-        }
+.image-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-weight: 400;
+    line-height: 1;
+    margin: 18px 0;
+}
 
-        input:focus {
-            border-color: #b18a53;
-        }
+.image-content p {
+    font-size: 12px;
+    line-height: 2;
+    color: #ddd0c0;
+}
 
-        .password-box {
-            display: flex;
-            gap: 5px;
-        }
+/* FORM SIDE */
 
-        .password-box input {
-            flex: 1;
-            min-width: 0;
-        }
+.form-side {
+    padding: 55px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
 
-        .password-box button {
-            border: none;
-            background: #eee5d8;
-            color: #80613c;
-            padding: 0 12px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-align: center;
+}
 
-        .terms {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin: 20px 0;
-            color: #777;
-            font-size: 12px;
-        }
+.subtitle {
+    text-align: center;
+    color: #998b7c;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+    text-transform: uppercase;
+}
 
-        .signup-btn {
-            width: 100%;
-            padding: 15px;
-            background: #b18a53;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            letter-spacing: 2px;
-            cursor: pointer;
-            transition: .3s;
-        }
+.form-side h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    font-weight: 500;
+    text-align: center;
+    margin: 35px 0 8px;
+    color: var(--dark);
+}
 
-        .signup-btn:hover {
-            background: #80613c;
-        }
+.description {
+    text-align: center;
+    color: #8b8075;
+    font-size: 11px;
+    margin-bottom: 28px;
+}
 
-        #message {
-            text-align: center;
-            font-size: 13px;
-            margin-top: 15px;
-        }
+.form-group {
+    margin-bottom: 17px;
+}
 
-        .login-text {
-            text-align: center;
-            color: #888;
-            font-size: 13px;
-            margin-top: 22px;
-        }
+.form-group label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: var(--brown);
+    text-transform: uppercase;
+}
 
-        .login-text a {
-            color: #a47b43;
-            text-decoration: none;
-            font-weight: bold;
-        }
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ded3c5;
+    background: transparent;
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    transition: .3s;
+}
 
-        .footer {
-            margin-top: 30px;
-            text-align: center;
-            color: #aaa;
-            font-size: 11px;
-        }
+.form-group input:focus {
+    border-color: var(--gold);
+}
 
-        @media(max-width: 700px) {
-            .container {
-                flex-direction: column;
-                width: 100%;
-            }
+/* TERMS */
 
-            .image-section {
-                width: 100%;
-                min-height: 200px;
-            }
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 8px 0 22px;
+    font-size: 10px;
+    color: #81766b;
+    line-height: 1.7;
+}
 
-            .form-section {
-                width: 100%;
-                padding: 30px 25px;
-            }
-        }
-    </style>
+.terms input {
+    accent-color: var(--gold);
+    margin-top: 3px;
+}
+
+/* BUTTON */
+
+.create-btn {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.create-btn:hover {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: var(--gold);
+}
+
+.create-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* MESSAGE */
+
+#message {
+    text-align: center;
+    font-size: 11px;
+    margin-top: 15px;
+    color: #8a7045;
+}
+
+/* SIGN IN */
+
+.signin {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 11px;
+    color: #8b8075;
+}
+
+.signin a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.signin a:hover {
+    text-decoration: underline;
+}
+
+.back-home {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.back-home a {
+    color: var(--brown);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.back-home a:hover {
+    color: var(--gold);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .image-side {
+        min-height: 300px;
+    }
+
+    .image-content {
+        bottom: 25px;
+        left: 25px;
+    }
+
+    .image-content h1 {
+        font-size: 38px;
+    }
+
+    .form-side {
+        padding: 40px 25px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -202,83 +296,111 @@
 <div class="container">
 
     <!-- LEFT IMAGE -->
-    <div class="image-section">
-        <div>
-            <h1>LUXEAURA</h1>
-            <h2>JEWELS</h2>
-            <p>Elegance in Every Detail</p>
+    <div class="image-side">
+
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=85"
+        alt="Elegant jewelry">
+
+        <div class="image-overlay"></div>
+
+        <div class="image-content">
+            <small>Discover Your Inner Elegance</small>
+
+            <h1>Beauty is in<br>Every Detail.</h1>
+
+            <p>
+                Celebrate your beauty with timeless jewelry
+                designed to make every moment unforgettable.
+            </p>
         </div>
+
     </div>
 
-    <!-- SIGN UP FORM -->
-    <div class="form-section">
+    <!-- RIGHT FORM -->
+    <div class="form-side">
 
-        <a href="index.html" class="back">
-            ← Back to Home
-        </a>
+        <div class="logo">Luxeaura Jewels</div>
 
-        <div class="form-content">
+        <div class="subtitle">
+            Where Beauty Meets Elegance
+        </div>
 
-            <h1>Create Account</h1>
+        <h2>Create Account</h2>
 
-            <p class="subtitle">
-                Join Luxeaura and discover timeless elegance.
-            </p>
+        <p class="description">
+            Join us and discover your own kind of elegance.
+        </p>
 
-            <form id="signupForm">
+        <form id="signupForm">
 
+            <div class="form-group">
                 <label>Full Name</label>
-                <input type="text" id="fullname"
-                    placeholder="Enter your full name" required>
-
-                <label>Email Address</label>
-                <input type="email" id="email"
-                    placeholder="Enter your email" required>
-
-                <label>Password</label>
-
-                <div class="password-box">
-                    <input type="password" id="password"
-                        placeholder="Create a password"
-                        minlength="8" required>
-
-                    <button type="button" id="togglePassword">
-                        Show
-                    </button>
-                </div>
-
-                <label>Confirm Password</label>
-                <input type="password" id="confirmPassword"
-                    placeholder="Confirm your password" required>
-
-                <div class="terms">
-                    <input type="checkbox" id="terms" required>
-                    <span>I agree to the Terms and Conditions.</span>
-                </div>
-
-                <button type="submit" class="signup-btn" id="submitBtn">
-                    CREATE ACCOUNT
-                </button>
-
-                <p id="message"></p>
-
-            </form>
-
-            <p class="login-text">
-                Already have an account?
-                <a href="login.html">Sign In</a>
-            </p>
-
-            <div class="footer">
-                © 2026 Luxeaura Jewels. All Rights Reserved.
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter your full name"
+                    required>
             </div>
 
+            <div class="form-group">
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create a password"
+                    minlength="8"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    required>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+
+                <label for="terms">
+                    I agree to the Terms and Conditions
+                    and Privacy Policy.
+                </label>
+            </div>
+
+            <button type="submit" class="create-btn">
+                CREATE ACCOUNT
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <div class="signin">
+            Already have an account?
+            <a href="login.html">Sign In</a>
         </div>
+
+        <div class="back-home">
+            <a href="index.html">← BACK TO HOME</a>
+        </div>
+
     </div>
 
 </div>
 
-<script type="module" src="script.js"></script>
+<script type="module" src="signup.js"></script>
 
 </body>
 </html>
