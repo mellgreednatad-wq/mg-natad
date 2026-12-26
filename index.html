@@ -2,184 +2,341 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxeaura Jewels | Timeless Elegance</title>
 
-  <title>Luxeaura Jewels | Luxury Jewelry</title>
+    <link rel="stylesheet" href="style.css">
 
-  <!-- CSS CONNECTION -->
-  <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #faf7f2;
+            color: #493a2a;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        .logo {
+            color: #a47b43;
+            font-size: 25px;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #594832;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #b18a53;
+        }
+
+        .account {
+            background: #b18a53;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 4px;
+        }
+
+        .hero {
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            padding: 80px 10%;
+            background:
+                linear-gradient(90deg, #21180e99, #21180e20),
+                url("https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1600");
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #b18a53;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            border-radius: 3px;
+        }
+
+        .btn:hover {
+            background: #80613c;
+        }
+
+        section {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 35px;
+            color: #80613c;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #8b8175;
+            margin-bottom: 45px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product {
+            background: white;
+            padding-bottom: 25px;
+            box-shadow: 0 5px 20px #00000010;
+            transition: .3s;
+        }
+
+        .product:hover {
+            transform: translateY(-7px);
+        }
+
+        .product img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product h3 {
+            margin: 20px 0 10px;
+            color: #725535;
+        }
+
+        .price {
+            color: #a47b43;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            background: #b18a53;
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            cursor: pointer;
+        }
+
+        .about {
+            background: #eee5d8;
+            line-height: 1.9;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .contact {
+            background: white;
+        }
+
+        footer {
+            background: #493a2a;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        #userStatus {
+            color: #80613c;
+            font-size: 13px;
+        }
+
+        @media(max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
-  <header>
-    <div class="logo">Luxeaura <span>Jewels</span></div>
+<header>
+    <div class="logo">LUXEAURA JEWELS</div>
 
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Toggle navigation">
-      ☰
-    </button>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
 
-    <nav id="navMenu">
-      <a href="#home">Home</a>
-      <a href="#collection">Collection</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="signup.html" class="signup-btn">Sign Up</a>
+        <a href="signup.html" class="account" id="accountLink">
+            Sign Up
+        </a>
+        <span id="userStatus"></span>
     </nav>
-  </header>
+</header>
 
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Elegance in Every Detail</h1>
 
-  <!-- HOME SECTION -->
-  <section class="hero" id="home">
+        <p>
+            Discover timeless jewelry designed to celebrate
+            your beauty, confidence, and unforgettable moments.
+        </p>
 
-    <div class="hero-text reveal">
-      <p class="subtitle">ELEGANCE IN EVERY DETAIL</p>
-
-      <h1>
-        Shine with Your Own
-        <span>Elegance</span>
-      </h1>
-
-      <p>
-        Discover beautiful necklaces designed to make
-        every moment special. Let your style shine with
-        Luxeaura Jewels.
-      </p>
-
-      <a href="#collection" class="main-btn">
-        Explore Collection
-      </a>
+        <a href="#collection" class="btn">
+            SHOP COLLECTION
+        </a>
     </div>
+</section>
 
-    <div class="hero-image reveal">
-      <img
-        src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=900"
-        alt="Elegant necklace">
-    </div>
+<!-- COLLECTION -->
+<section id="collection">
 
-  </section>
+    <h2 class="section-title">Our Exclusive Collection</h2>
 
+    <p class="section-description">
+        Beautiful jewelry for every special occasion.
+    </p>
 
-  <!-- COLLECTION SECTION -->
-  <section class="collection" id="collection">
+    <div class="products">
 
-    <div class="section-title reveal">
-      <p>OUR PRODUCTS</p>
-      <h2>Our Jewelry Collection</h2>
-      <span>Find the perfect necklace for every occasion.</span>
-    </div>
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600"
+                alt="Golden necklace">
 
-    <div class="product-container">
+            <h3>Golden Elegance</h3>
+            <p class="price">₱899</p>
 
-      <!-- PRODUCT 1 -->
-      <div class="product reveal">
-        <img
-          src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600"
-          alt="Golden necklace">
+            <button class="buy-btn"
+                onclick="buyProduct('Golden Elegance')">
+                BUY NOW
+            </button>
+        </div>
 
-        <h3>Golden Elegance</h3>
-        <p>₱499.00</p>
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600"
+                alt="Heart necklace">
 
-        <button onclick="buyProduct('Golden Elegance')">
-          Buy Now
-        </button>
-      </div>
+            <h3>Heart of Love</h3>
+            <p class="price">₱1,099</p>
 
+            <button class="buy-btn"
+                onclick="buyProduct('Heart of Love')">
+                BUY NOW
+            </button>
+        </div>
 
-      <!-- PRODUCT 2 -->
-      <div class="product reveal">
-        <img
-          src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600"
-          alt="Heart necklace">
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600"
+                alt="Classic jewelry">
 
-        <h3>Heart of Love</h3>
-        <p>₱599.00</p>
+            <h3>Classic Charm</h3>
+            <p class="price">₱1,299</p>
 
-        <button onclick="buyProduct('Heart of Love')">
-          Buy Now
-        </button>
-      </div>
-
-
-      <!-- PRODUCT 3 -->
-      <div class="product reveal">
-        <img
-          src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600"
-          alt="Classic necklace">
-
-        <h3>Classic Shine</h3>
-        <p>₱399.00</p>
-
-        <button onclick="buyProduct('Classic Shine')">
-          Buy Now
-        </button>
-      </div>
+            <button class="buy-btn"
+                onclick="buyProduct('Classic Charm')">
+                BUY NOW
+            </button>
+        </div>
 
     </div>
-  </section>
+</section>
 
+<!-- ABOUT -->
+<section class="about" id="about">
 
-  <!-- ABOUT SECTION -->
-  <section class="about" id="about">
+    <h2 class="section-title">About Luxeaura Jewels</h2>
 
-    <div class="about-image reveal">
-      <img
-        src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800"
-        alt="Jewelry collection">
-    </div>
+    <p>
+        Luxeaura Jewels is a jewelry brand dedicated to
+        timeless beauty and elegance. We believe that every
+        piece of jewelry tells a story and makes every moment
+        more memorable. Our collection is designed for people
+        who appreciate beauty, sophistication, and style.
+    </p>
 
-    <div class="about-text reveal">
-      <p>ABOUT OUR BRAND</p>
+</section>
 
-      <h2>Beauty That Makes You Shine</h2>
+<!-- CONTACT -->
+<section class="contact" id="contact">
 
-      <p>
-        Luxeaura Jewels is a jewelry brand that celebrates
-        beauty, confidence, and elegance. We offer stylish
-        necklaces that help you express your personality
-        and make every occasion memorable.
-      </p>
+    <h2 class="section-title">Contact Us</h2>
 
-      <a href="#contact" class="main-btn">
-        Contact Us
-      </a>
-    </div>
-
-  </section>
-
-
-  <!-- CONTACT SECTION -->
-  <section class="contact" id="contact">
-
-    <p>GET IN TOUCH</p>
-
-    <h2>We'd Love to Hear From You</h2>
+    <p>Have questions? We would love to hear from you.</p>
 
     <p>Email: luxeaura@example.com</p>
-    <p>Facebook: Luxeaura Jewels</p>
 
-    <a href="signup.html" class="main-btn">
-      Join Our Community
-    </a>
+    <p>Thank you for choosing Luxeaura Jewels!</p>
 
-  </section>
+</section>
 
+<footer>
+    <p>© 2026 Luxeaura Jewels. All Rights Reserved.</p>
+    <p>Elegance in Every Detail.</p>
+</footer>
 
-  <!-- FOOTER -->
-  <footer>
-    <h2>Luxeaura <span>Jewels</span></h2>
-
-    <p>Elegance is your beauty. Shine every day.</p>
-
-    <p>© 2026 Luxeaura Jewels. All rights reserved.</p>
-  </footer>
-
-
-  <!-- JAVASCRIPT CONNECTION -->
-  <script type="module" src="script.js"></script>
+<script type="module" src="script.js"></script>
 
 </body>
 </html>
