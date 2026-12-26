@@ -11,12 +11,12 @@ import {
 
 // FIREBASE CONFIGURATION
 const firebaseConfig = {
-  apiKey: "AIzaSyDuBPlmE7erUUx7hQ9SZBYHAzQCcyvZ7bI",
+  apiKey: "YOUR_API_KEY",
   authDomain: "luxeaura-708ac.firebaseapp.com",
   projectId: "luxeaura-708ac",
   storageBucket: "luxeaura-708ac.firebasestorage.app",
   messagingSenderId: "448306435177",
-  appId: "1:448306435177:web:b3c39e4629cd8d335fbef8",
+  appId: "YOUR_APP_ID",
   measurementId: "G-ZWG8ZPNH77"
 };
 
@@ -32,32 +32,24 @@ const message = document.getElementById("message");
 
 function showMessage(text, success = false) {
   message.textContent = text;
-  message.style.color = success ? "#287a43" : "#c0392b";
+  message.style.color = success ? "green" : "red";
 }
 
-// FRIENDLY FIREBASE ERRORS
 function getErrorMessage(error) {
-  switch (error.code) {
-    case "auth/email-already-in-use":
-      return "This email already has an account. Please sign in.";
-    case "auth/invalid-email":
-      return "Please enter a valid email address.";
-    case "auth/weak-password":
-      return "Your password is too weak. Use at least 6 characters.";
-    case "auth/popup-closed-by-user":
-      return "Google sign-in was cancelled.";
-    case "auth/popup-blocked":
-      return "Your browser blocked the Google sign-in popup.";
-    case "auth/unauthorized-domain":
-      return "This website domain is not authorized in Firebase.";
-    case "auth/network-request-failed":
-      return "Network error. Please check your internet connection.";
-    default:
-      return error.message || "Something went wrong. Please try again.";
-  }
+  const errors = {
+    "auth/email-already-in-use": "This email already has an account.",
+    "auth/invalid-email": "Please enter a valid email.",
+    "auth/weak-password": "Please use a stronger password.",
+    "auth/popup-closed-by-user": "Google sign-in was cancelled.",
+    "auth/popup-blocked": "Your browser blocked the Google popup.",
+    "auth/unauthorized-domain": "Please authorize this domain in Firebase.",
+    "auth/network-request-failed": "Check your internet connection."
+  };
+
+  return errors[error.code] || "Something went wrong. Please try again.";
 }
 
-// EMAIL AND PASSWORD SIGN-UP
+// EMAIL SIGN-UP
 signupForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -101,16 +93,13 @@ signupForm.addEventListener("submit", async (e) => {
       displayName: fullName
     });
 
-    showMessage(
-      "Welcome to Luxeaura Jewels! Your account was created successfully.",
-      true
-    );
+    showMessage("Welcome to Luxeaura Jewels! Account created successfully.", true);
 
     signupForm.reset();
 
     setTimeout(() => {
       window.location.href = "/";
-    }, 2000);
+    }, 1500);
 
   } catch (error) {
     showMessage(getErrorMessage(error));
