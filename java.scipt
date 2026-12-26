@@ -1,24 +1,24 @@
-
+```javascript
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
     getAuth,
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
-    GoogleAuthProvider,
-    signInWithPopup,
     updateProfile,
-    onAuthStateChanged,
-    signOut
+    signOut,
+    onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-// YOUR FIREBASE CONFIGURATION
+// FIREBASE CONFIGURATION
+// Replace these values with your actual Firebase settings.
+
 const firebaseConfig = {
     apiKey: "YOUR_API_KEY",
     authDomain: "YOUR_PROJECT.firebaseapp.com",
     projectId: "YOUR_PROJECT_ID",
     storageBucket: "YOUR_PROJECT.firebasestorage.app",
-    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    messagingSenderId: "YOUR_SENDER_ID",
     appId: "YOUR_APP_ID"
 };
 
@@ -26,40 +26,44 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const provider = new GoogleAuthProvider();
-provider.setCustomParameters({
-    prompt: "select_account"
-});
-
 // ELEMENTS
 const signup = document.getElementById("signup");
 const signin = document.getElementById("signin");
 const account = document.getElementById("account");
 const message = document.getElementById("message");
 
-function showMessage(text) {
-    message.textContent = text;
+// SELECTED PRODUCT
+const params = new URLSearchParams(window.location.search);
+const product = params.get("product");
+
+const allowedProducts = [
+    "Golden Elegance",
+    "Heart of Love",
+    "Classic Shine"
+];
+
+if (allowedProducts.includes(product)) {
+    const productBox = document.getElementById("selectedProduct");
+
+    productBox.textContent = "Selected necklace: " + product;
+    productBox.classList.remove("hidden");
 }
 
-function showPage(page) {
-    signup.classList.add("hidden");
-    signin.classList.add("hidden");
-    account.classList.add("hidden");
-
-    page.classList.remove("hidden");
-    showMessage("");
-}
-
-// SWITCH PAGES
+// SWITCH TO SIGN IN
 document.getElementById("showSignin").onclick = () => {
-    showPage(signin);
+    signup.classList.add("hidden");
+    signin.classList.remove("hidden");
+    message.textContent = "";
 };
 
+// SWITCH TO SIGN UP
 document.getElementById("showSignup").onclick = () => {
-    showPage(signup);
+    signin.classList.add("hidden");
+    signup.classList.remove("hidden");
+    message.textContent = "";
 };
 
-// EMAIL SIGN UP
+// CREATE ACCOUNT
 document.getElementById("signupForm").addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -68,27 +72,33 @@ document.getElementById("signupForm").addEventListener("submit", async (e) => {
     const password = document.getElementById("signupPassword").value;
 
     if (!name) {
-        showMessage("Please enter your name.");
+        message.textContent = "Please enter your full name.";
         return;
     }
 
     try {
+        message.textContent = "Creating your account...";
+
         const result = await createUserWithEmailAndPassword(
-            auth, email, password
+            auth,
+            email,
+            password
         );
 
         await updateProfile(result.user, {
             displayName: name
         });
 
-        showMessage("Account created successfully!");
+        message.textContent = "Account created successfully!";
+
+        document.getElementById("signupForm").reset();
 
     } catch (error) {
-        showMessage(error.message);
+        message.textContent = error.message;
     }
 });
 
-// EMAIL SIGN IN
+// SIGN IN
 document.getElementById("signinForm").addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -96,53 +106,53 @@ document.getElementById("signinForm").addEventListener("submit", async (e) => {
     const password = document.getElementById("signinPassword").value;
 
     try {
-        await signInWithEmailAndPassword(auth, email, password);
-        showMessage("Successfully signed in!");
+        message.textContent = "Signing in...";
+
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        message.textContent = "Welcome back!";
+
+        document.getElementById("signinForm").reset();
 
     } catch (error) {
-        showMessage(error.message);
+        message.textContent = error.message;
     }
 });
 
-// GOOGLE SIGN UP AND SIGN IN
-async function googleLogin() {
-    try {
-        await signInWithPopup(auth, provider);
-        showMessage("Google authentication successful!");
+// CHECK LOGIN STATUS
+onAuthStateChanged(auth, (user) => {
 
-    } catch (error) {
-        if (error.code === "auth/popup-closed-by-user") {
-            showMessage("Google sign-in was cancelled.");
-        } else if (error.code === "auth/unauthorized-domain") {
-            showMessage("This website domain is not authorized in Firebase.");
-        } else {
-            showMessage(error.message);
-        }
+    if (user) {
+        signup.classList.add("hidden");
+        signin.classList.add("hidden");
+        account.classList.remove("hidden");
+
+        document.getElementById("userInfo").textContent =
+            "Hello, " + (user.displayName || user.email) +
+            ". You are signed in to Luxeaura Jewels.";
+
+    } else {
+        account.classList.add("hidden");
+        signup.classList.remove("hidden");
     }
-}
 
-document.getElementById("googleSignup").onclick = googleLogin;
-document.getElementById("googleSignin").onclick = googleLogin;
+});
 
 // SIGN OUT
 document.getElementById("logout").onclick = async () => {
+
     try {
         await signOut(auth);
-        showPage(signin);
-        showMessage("You have signed out.");
+
+        message.textContent = "You have signed out successfully.";
+
     } catch (error) {
-        showMessage(error.message);
+        message.textContent = error.message;
     }
+
 };
-
-// CHECK AUTHENTICATION
-onAuthStateChanged(auth, (user) => {
-    if (user) {
-        showPage(account);
-
-        document.getElementById("userInfo").textContent =
-            `Hello, ${user.displayName || user.email}!`;
-    } else {
-        showPage(signup);
-    }
-});
+```
