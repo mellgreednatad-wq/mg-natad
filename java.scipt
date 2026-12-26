@@ -2,22 +2,24 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithPopup,
-  updateProfile
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    GoogleAuthProvider,
+    signInWithPopup,
+    updateProfile,
+    onAuthStateChanged,
+    signOut
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-// FIREBASE CONFIGURATION
+// YOUR FIREBASE CONFIGURATION
 const firebaseConfig = {
-  apiKey: "AIzaSyDuBPlmE7erUUx7hQ9SZBYHAzQCcyvZ7bI",
-  authDomain: "luxeaura-708ac.firebaseapp.com",
-  projectId: "luxeaura-708ac",
-  storageBucket: "luxeaura-708ac.firebasestorage.app",
-  messagingSenderId: "448306435177",
-  appId: "1:448306435177:web:b3c39e4629cd8d335fbef8",
-  measurementId: "G-ZWG8ZPNH77"
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT.firebasestorage.app",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
 };
 
 // INITIALIZE FIREBASE
@@ -26,144 +28,121 @@ const auth = getAuth(app);
 
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({
-  prompt: "select_account"
+    prompt: "select_account"
 });
 
 // ELEMENTS
-const signupForm = document.getElementById("signupForm");
-const signupBtn = document.getElementById("signupBtn");
-const googleBtn = document.getElementById("googleBtn");
+const signup = document.getElementById("signup");
+const signin = document.getElementById("signin");
+const account = document.getElementById("account");
 const message = document.getElementById("message");
 
-// PASSWORD VISIBILITY
-document.querySelectorAll(".toggle").forEach(button => {
-  button.addEventListener("click", () => {
-    const input = document.getElementById(button.dataset.target);
-
-    input.type = input.type === "password"
-      ? "text"
-      : "password";
-
-    button.textContent =
-      input.type === "password" ? "SHOW" : "HIDE";
-  });
-});
-
-// FIREBASE ERROR MESSAGES
-function getErrorMessage(error) {
-  const errors = {
-    "auth/email-already-in-use":
-      "This email is already registered. Please sign in.",
-
-    "auth/invalid-email":
-      "Please enter a valid email address.",
-
-    "auth/weak-password":
-      "Your password is too weak. Use at least 6 characters.",
-
-    "auth/network-request-failed":
-      "Network error. Please check your internet connection.",
-
-    "auth/popup-closed-by-user":
-      "Google sign-up was cancelled.",
-
-    "auth/popup-blocked":
-      "Your browser blocked the Google pop-up. Allow pop-ups and try again.",
-
-    "auth/unauthorized-domain":
-      "This website domain is not authorized in Firebase.",
-
-    "auth/operation-not-allowed":
-      "This sign-in method is not enabled in Firebase."
-  };
-
-  return errors[error.code] ||
-    "Something went wrong. Please try again.";
+function showMessage(text) {
+    message.textContent = text;
 }
 
+function showPage(page) {
+    signup.classList.add("hidden");
+    signin.classList.add("hidden");
+    account.classList.add("hidden");
+
+    page.classList.remove("hidden");
+    showMessage("");
+}
+
+// SWITCH PAGES
+document.getElementById("showSignin").onclick = () => {
+    showPage(signin);
+};
+
+document.getElementById("showSignup").onclick = () => {
+    showPage(signup);
+};
+
 // EMAIL SIGN UP
-signupForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+document.getElementById("signupForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const confirmPassword =
-    document.getElementById("confirmPassword").value;
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
 
-  if (!name) {
-    message.textContent = "Please enter your full name.";
-    return;
-  }
+    if (!name) {
+        showMessage("Please enter your name.");
+        return;
+    }
 
-  if (password.length < 6) {
-    message.textContent =
-      "Password must contain at least 6 characters.";
-    return;
-  }
+    try {
+        const result = await createUserWithEmailAndPassword(
+            auth, email, password
+        );
 
-  if (password !== confirmPassword) {
-    message.textContent = "Passwords do not match.";
-    return;
-  }
+        await updateProfile(result.user, {
+            displayName: name
+        });
 
-  try {
-    signupBtn.disabled = true;
-    googleBtn.disabled = true;
-    message.textContent = "Creating your account...";
+        showMessage("Account created successfully!");
 
-    const credential = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-    await updateProfile(credential.user, {
-      displayName: name
-    });
-
-    message.textContent =
-      "Welcome to Luxeaura Jewels! Your account is ready.";
-
-    signupForm.reset();
-
-    setTimeout(() => {
-      window.location.href = "home.html";
-    }, 1500);
-
-  } catch (error) {
-    console.error(error);
-    message.textContent = getErrorMessage(error);
-
-  } finally {
-    signupBtn.disabled = false;
-    googleBtn.disabled = false;
-  }
+    } catch (error) {
+        showMessage(error.message);
+    }
 });
 
-// GOOGLE SIGN UP
-googleBtn.addEventListener("click", async () => {
-  try {
-    googleBtn.disabled = true;
-    signupBtn.disabled = true;
+// EMAIL SIGN IN
+document.getElementById("signinForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-    message.textContent = "Connecting to Google...";
+    const email = document.getElementById("signinEmail").value.trim();
+    const password = document.getElementById("signinPassword").value;
 
-    const result = await signInWithPopup(auth, provider);
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+        showMessage("Successfully signed in!");
 
-    message.textContent =
-      `Welcome to Luxeaura Jewels, ${result.user.displayName || "Customer"}!`;
+    } catch (error) {
+        showMessage(error.message);
+    }
+});
 
-    setTimeout(() => {
-      window.location.href = "home.html";
-    }, 1500);
+// GOOGLE SIGN UP AND SIGN IN
+async function googleLogin() {
+    try {
+        await signInWithPopup(auth, provider);
+        showMessage("Google authentication successful!");
 
-  } catch (error) {
-    console.error(error);
-    message.textContent = getErrorMessage(error);
+    } catch (error) {
+        if (error.code === "auth/popup-closed-by-user") {
+            showMessage("Google sign-in was cancelled.");
+        } else if (error.code === "auth/unauthorized-domain") {
+            showMessage("This website domain is not authorized in Firebase.");
+        } else {
+            showMessage(error.message);
+        }
+    }
+}
 
-  } finally {
-    googleBtn.disabled = false;
-    signupBtn.disabled = false;
-  }
+document.getElementById("googleSignup").onclick = googleLogin;
+document.getElementById("googleSignin").onclick = googleLogin;
+
+// SIGN OUT
+document.getElementById("logout").onclick = async () => {
+    try {
+        await signOut(auth);
+        showPage(signin);
+        showMessage("You have signed out.");
+    } catch (error) {
+        showMessage(error.message);
+    }
+};
+
+// CHECK AUTHENTICATION
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        showPage(account);
+
+        document.getElementById("userInfo").textContent =
+            `Hello, ${user.displayName || user.email}!`;
+    } else {
+        showPage(signup);
+    }
 });
