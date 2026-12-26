@@ -9,21 +9,22 @@ import {
   updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-// YOUR FIREBASE CONFIGURATION
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.firebasestorage.app",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyDuBPlmE7erUUx7hQ9SZBYHAzQCcyvZ7bI",
+  authDomain: "luxeaura-708ac.firebaseapp.com",
+  projectId: "luxeaura-708ac",
+  storageBucket: "luxeaura-708ac.firebasestorage.app",
+  messagingSenderId: "448306435177",
+  appId: "1:448306435177:web:b3c39e4629cd8d335fbef8",
+  measurementId: "G-ZWG8ZPNH77"
 };
 
 // INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// ELEMENTS
+// HTML ELEMENTS
 const signupForm = document.getElementById("signupForm");
 const googleBtn = document.getElementById("googleBtn");
 const message = document.getElementById("message");
@@ -33,17 +34,20 @@ function showMessage(text, success = false) {
   message.style.color = success ? "green" : "red";
 }
 
-// EMAIL SIGN UP
+// EMAIL REGISTRATION
 signupForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const fullName = document.getElementById("fullName").value.trim();
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
-  const confirmPassword =
-    document.getElementById("confirmPassword").value;
-
+  const confirmPassword = document.getElementById("confirmPassword").value;
   const terms = document.getElementById("terms").checked;
+
+  if (!fullName) {
+    showMessage("Please enter your full name.");
+    return;
+  }
 
   if (password !== confirmPassword) {
     showMessage("Passwords do not match.");
@@ -51,33 +55,29 @@ signupForm.addEventListener("submit", async (e) => {
   }
 
   if (password.length < 6) {
-    showMessage("Password must be at least 6 characters.");
+    showMessage("Password must contain at least 6 characters.");
     return;
   }
 
   if (!terms) {
-    showMessage("Please agree to the Terms and Conditions.");
+    showMessage("Please accept the Terms and Conditions.");
     return;
   }
 
   try {
     showMessage("Creating your account...", true);
 
-    const userCredential =
-      await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
+    const result = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
 
-    await updateProfile(userCredential.user, {
+    await updateProfile(result.user, {
       displayName: fullName
     });
 
-    showMessage(
-      "Account created successfully! Welcome to Luxeaura Jewels.",
-      true
-    );
+    showMessage("Welcome to Luxeaura Jewels! Account created successfully.", true);
 
     signupForm.reset();
 
@@ -86,18 +86,18 @@ signupForm.addEventListener("submit", async (e) => {
   }
 });
 
-// GOOGLE SIGN IN
+// GOOGLE SIGN-IN
 googleBtn.addEventListener("click", async () => {
-  const provider = new GoogleAuthProvider();
-
   try {
+    const provider = new GoogleAuthProvider();
+
     showMessage("Connecting to Google...", true);
 
     const result = await signInWithPopup(auth, provider);
 
     showMessage(
       "Welcome to Luxeaura Jewels, " +
-      (result.user.displayName || "customer") + "!",
+      (result.user.displayName || "Customer") + "!",
       true
     );
 
