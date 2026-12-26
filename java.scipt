@@ -4,7 +4,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebas
 import {
     getAuth,
     createUserWithEmailAndPassword,
-    updateProfile
+    updateProfile,
+    GoogleAuthProvider,
+    signInWithPopup
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 // FIREBASE CONFIGURATION
@@ -21,13 +23,22 @@ const firebaseConfig = {
 // INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
 
-// GET FORM ELEMENTS
+// HTML ELEMENTS
 const signupForm = document.getElementById("signupForm");
+const googleBtn = document.getElementById("googleBtn");
 const message = document.getElementById("message");
 
-// SIGN-UP FUNCTION
-signupForm.addEventListener("submit", async function(event) {
+// SHOW MESSAGE
+function showMessage(text, success = false) {
+    message.textContent = text;
+    message.style.color = success ? "#8a7045" : "#b33a3a";
+}
+
+// EMAIL REGISTRATION
+signupForm.addEventListener("submit", async (event) => {
+
     event.preventDefault();
 
     const fullName = document.getElementById("fullName").value.trim();
@@ -38,62 +49,109 @@ signupForm.addEventListener("submit", async function(event) {
 
     const button = signupForm.querySelector(".create-btn");
 
-    // VALIDATION
     if (password.length < 8) {
-        message.textContent = "Password must be at least 8 characters.";
+        showMessage("Password must be at least 8 characters.");
         return;
     }
 
     if (password !== confirmPassword) {
-        message.textContent = "Passwords do not match.";
+        showMessage("Passwords do not match.");
         return;
     }
 
     if (!terms) {
-        message.textContent = "Please agree to the Terms and Conditions.";
+        showMessage("Please accept the Terms and Conditions.");
         return;
     }
 
     try {
         button.disabled = true;
         button.textContent = "CREATING ACCOUNT...";
-        message.textContent = "";
 
-        // CREATE FIREBASE ACCOUNT
+        showMessage("Creating your Luxeaura account...", true);
+
         const userCredential = await createUserWithEmailAndPassword(
             auth,
             email,
             password
         );
 
-        // SAVE CUSTOMER NAME
         await updateProfile(userCredential.user, {
             displayName: fullName
         });
 
-        message.style.color = "#8a7045";
-        message.textContent = "Welcome to Luxeaura Jewels! Account created successfully.";
+        showMessage(
+            "Welcome to Luxeaura Jewels! Your account was created.",
+            true
+        );
 
-        // REDIRECT TO HOMEPAGE
         setTimeout(() => {
             window.location.href = "index.html";
-        }, 1800);
+        }, 1500);
 
     } catch (error) {
-        message.style.color = "#b33a3a";
 
-        if (error.code === "auth/email-already-in-use") {
-            message.textContent = "This email is already registered.";
-        } else if (error.code === "auth/invalid-email") {
-            message.textContent = "Please enter a valid email address.";
-        } else if (error.code === "auth/weak-password") {
-            message.textContent = "Please choose a stronger password.";
-        } else {
-            message.textContent = error.message;
-        }
+        const errors = {
+            "auth/email-already-in-use": "This email is already registered.",
+            "auth/invalid-email": "Please enter a valid email address.",
+            "auth/weak-password": "Please choose a stronger password.",
+            "auth/network-request-failed": "Check your internet connection."
+        };
+
+        showMessage(errors[error.code] || error.message);
 
     } finally {
         button.disabled = false;
         button.textContent = "CREATE ACCOUNT";
+    }
+});
+
+// GOOGLE REGISTRATION / SIGN IN
+googleBtn.addEventListener("click", async () => {
+
+    if (!document.getElementById("terms").checked) {
+        showMessage("Please accept the Terms and Conditions.");
+        return;
+    }
+
+    try {
+        googleBtn.disabled = true;
+        googleBtn.textContent = "CONNECTING TO GOOGLE...";
+
+        showMessage("Opening Google sign-in...", true);
+
+        const result = await signInWithPopup(
+            auth,
+            googleProvider
+        );
+
+        showMessage(
+            "Welcome to Luxeaura Jewels, " +
+            (result.user.displayName || "Customer") + "!",
+            true
+        );
+
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1500);
+
+    } catch (error) {
+
+        const errors = {
+            "auth/popup-closed-by-user": "Google sign-in was cancelled.",
+            "auth/popup-blocked": "Please allow pop-ups for this website.",
+            "auth/network-request-failed": "Check your internet connection."
+        };
+
+        showMessage(errors[error.code] || error.message);
+
+    } finally {
+        googleBtn.disabled = false;
+        googleBtn.innerHTML = `
+            <img
+            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+            alt="Google">
+            CONTINUE WITH GOOGLE
+        `;
     }
 });
