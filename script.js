@@ -3,6 +3,7 @@
 // LUXEAURA JEWELS
 // FIREBASE AUTHENTICATION
 // Firebase SDK 10.12.5
+// GOOGLE REDIRECT METHOD
 // ==========================================
 
 import { initializeApp } from
@@ -14,7 +15,8 @@ import {
   signInWithEmailAndPassword,
   updateProfile,
   GoogleAuthProvider,
-  signInWithPopup
+  signInWithRedirect,
+  getRedirectResult
 } from
 "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
@@ -46,14 +48,14 @@ googleProvider.setCustomParameters({
 });
 
 // ==========================================
-// WEBSITE URLS
+// WEBSITE URL
 // ==========================================
 
 const LANDING_URL =
 "https://sites.google.com/view/mellgreedmnatad/home";
 
 // ==========================================
-// GET HTML ELEMENTS
+// HTML ELEMENTS
 // ==========================================
 
 const signupForm = document.getElementById("signupForm");
@@ -95,6 +97,8 @@ function clearMessages() {
     loginMessage,
     googleMessage
   ].forEach(element => {
+    if (!element) return;
+
     element.textContent = "";
     element.className = "message";
   });
@@ -106,7 +110,11 @@ function clearMessages() {
 
 function getErrorMessage(error) {
 
-  console.error("Authentication error:", error.code, error.message);
+  console.error(
+    "Firebase Authentication Error:",
+    error.code,
+    error.message
+  );
 
   const errors = {
     "auth/email-already-in-use":
@@ -134,42 +142,46 @@ function getErrorMessage(error) {
       "Network error. Check your internet connection.",
 
     "auth/operation-not-allowed":
-      "This sign-in method is not enabled in Firebase.",
+      "Google or email authentication is not enabled in Firebase.",
 
     "auth/unauthorized-domain":
-      "This website domain is not authorized in Firebase.",
-
-    "auth/popup-closed-by-user":
-      "Google sign-in was cancelled.",
-
-    "auth/popup-blocked":
-      "Your browser blocked the Google popup. Allow popups and try again.",
-
-    "auth/cancelled-popup-request":
-      "Another sign-in popup is already open.",
+      "Your Vercel domain is not authorized in Firebase.",
 
     "auth/account-exists-with-different-credential":
-      "An account already exists with this email using another sign-in method. Sign in using that method first.",
+      "An account already exists with this email using another sign-in method.",
 
     "auth/user-disabled":
-      "This account has been disabled."
+      "This account has been disabled.",
+
+    "auth/web-storage-unsupported":
+      "Your browser does not support the required storage for sign-in.",
+
+    "auth/redirect-cancelled-by-user":
+      "Google sign-in was cancelled.",
+
+    "auth/invalid-api-key":
+      "The Firebase API key is invalid. Check your Firebase configuration."
   };
 
   return errors[error.code] ||
-    "Something went wrong. Please try again.";
+    "Authentication failed. Please try again.";
 }
 
 // ==========================================
-// BUTTON LOADING
+// LOADING BUTTON
 // ==========================================
 
-function setLoading(button, loading, text) {
+function setLoading(button, loading, normalText) {
+  if (!button) return;
+
   button.disabled = loading;
-  button.textContent = loading ? "PLEASE WAIT..." : text;
+  button.textContent = loading
+    ? "PLEASE WAIT..."
+    : normalText;
 }
 
 // ==========================================
-// REDIRECT
+// REDIRECT TO LANDING PAGE
 // ==========================================
 
 function redirectToLanding() {
@@ -177,7 +189,7 @@ function redirectToLanding() {
 }
 
 // ==========================================
-// SWITCH SIGNUP / LOGIN
+// SIGNUP / LOGIN SWITCH
 // ==========================================
 
 function showSignup() {
@@ -264,20 +276,24 @@ signupForm.addEventListener("submit", async event => {
   const password = signupPassword.value;
 
   if (name.length < 2) {
+
     showMessage(
       signupMessage,
       "Please enter your full name.",
       "error"
     );
+
     return;
   }
 
   if (password.length < 6) {
+
     showMessage(
       signupMessage,
       "Password must contain at least 6 characters.",
       "error"
     );
+
     return;
   }
 
@@ -385,7 +401,8 @@ loginForm.addEventListener("submit", async event => {
 });
 
 // ==========================================
-// GOOGLE SIGN-IN
+// GOOGLE SIGN-IN - REDIRECT METHOD
+// NO POPUP
 // ==========================================
 
 googleButton.addEventListener("click", async () => {
@@ -393,24 +410,17 @@ googleButton.addEventListener("click", async () => {
   clearMessages();
 
   googleButton.disabled = true;
-  googleButton.textContent = "CONNECTING TO GOOGLE...";
+  googleButton.textContent = "REDIRECTING TO GOOGLE...";
 
   try {
 
-    const result = await signInWithPopup(
+    await signInWithRedirect(
       auth,
       googleProvider
     );
 
-    const user = result.user;
-
-    showMessage(
-      googleMessage,
-      `Welcome${user.displayName ? ", " + user.displayName : ""}! Redirecting...`,
-      "success"
-    );
-
-    setTimeout(redirectToLanding, 1200);
+    // Browser navigates to Google.
+    // getRedirectResult handles the return.
 
   } catch (error) {
 
@@ -421,20 +431,54 @@ googleButton.addEventListener("click", async () => {
     );
 
     googleButton.disabled = false;
-
-    googleButton.innerHTML = `
-      <svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true">
-        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.93c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.4 37.98 46.98 31.85 46.98 24.55z"/>
-        <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.97-6.19z"/>
-        <path fill="#34A853" d="M24 48c6.47 0 11.92-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-      </svg>
-      CONTINUE WITH GOOGLE
-    `;
+    googleButton.textContent = "CONTINUE WITH GOOGLE";
 
   }
 
 });
+
+// ==========================================
+// HANDLE GOOGLE REDIRECT RESULT
+// RUNS WHEN USER RETURNS TO VERCEL
+// ==========================================
+
+async function handleGoogleRedirect() {
+
+  try {
+
+    const result = await getRedirectResult(auth);
+
+    if (result && result.user) {
+
+      const user = result.user;
+
+      showMessage(
+        googleMessage,
+        `Welcome${user.displayName ? ", " + user.displayName : ""}! Redirecting...`,
+        "success"
+      );
+
+      setTimeout(redirectToLanding, 1200);
+
+    }
+
+  } catch (error) {
+
+    showMessage(
+      googleMessage,
+      getErrorMessage(error),
+      "error"
+    );
+
+    googleButton.disabled = false;
+    googleButton.textContent = "CONTINUE WITH GOOGLE";
+
+  }
+
+}
+
+// Check whether the user is returning from Google.
+handleGoogleRedirect();
 
 // ==========================================
 // SELECTED PRODUCT
@@ -475,5 +519,7 @@ if (
 // INITIALIZED
 // ==========================================
 
-console.log("LUXEAURA JEWELS authentication initialized.");
+console.log(
+  "LUXEAURA JEWELS Firebase Authentication Ready."
+);
 ```
