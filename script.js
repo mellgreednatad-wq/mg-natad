@@ -4,7 +4,7 @@
 // ============================================
 
 import { initializeApp } from
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
   getAuth,
@@ -15,12 +15,10 @@ import {
   updateProfile,
   onAuthStateChanged
 } from
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 
-// ============================================
 // FIREBASE CONFIGURATION
-// ============================================
 
 const firebaseConfig = {
   apiKey: "AIzaSyBXXwY7UQGwSkmJBXnJf2OTP6fj4dMT6sM",
@@ -32,12 +30,13 @@ const firebaseConfig = {
 };
 
 
-// ============================================
 // INITIALIZE FIREBASE
-// ============================================
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+
+
+// GOOGLE PROVIDER
 
 const googleProvider = new GoogleAuthProvider();
 
@@ -46,17 +45,13 @@ googleProvider.setCustomParameters({
 });
 
 
-// ============================================
-// LANDING PAGE REDIRECT
-// ============================================
+// REDIRECT DESTINATION
 
 const REDIRECT_URL =
-  "https://sites.google.com/view/mellgreedmnatad/home";
+"https://sites.google.com/view/mellgreedmnatad/home";
 
 
-// ============================================
 // HTML ELEMENTS
-// ============================================
 
 const authForm = document.getElementById("authForm");
 
@@ -70,31 +65,27 @@ const displayName = document.getElementById("displayName");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 const confirmPasswordInput =
-  document.getElementById("confirmPassword");
+document.getElementById("confirmPassword");
 
 const submitBtn = document.getElementById("submitBtn");
 const googleSignInBtn =
-  document.getElementById("googleSignInBtn");
+document.getElementById("googleSignInBtn");
 
 const message = document.getElementById("message");
 
 const formHeading = document.getElementById("formHeading");
 const formDescription =
-  document.getElementById("formDescription");
+document.getElementById("formDescription");
 
 
-// ============================================
 // STATE
-// ============================================
 
 let isSignupMode = true;
 let authInProgress = false;
 let initialAuthCheck = true;
 
 
-// ============================================
 // MESSAGE HANDLER
-// ============================================
 
 function showMessage(text, type = "error") {
   message.textContent = text;
@@ -107,9 +98,7 @@ function clearMessage() {
 }
 
 
-// ============================================
 // LOADING HANDLER
-// ============================================
 
 function setLoading(loading) {
   submitBtn.disabled = loading;
@@ -120,31 +109,26 @@ function setLoading(loading) {
       ? "CREATING ACCOUNT..."
       : "SIGNING IN...";
 
-    googleSignInBtn.textContent = "PLEASE WAIT...";
+    googleSignInBtn.querySelector("span").textContent =
+      "PLEASE WAIT...";
+
   } else {
     submitBtn.textContent = isSignupMode
       ? "CREATE ACCOUNT"
       : "SIGN IN";
 
-    googleSignInBtn.innerHTML = `
-      <img
-        src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-        alt="Google">
-      CONTINUE WITH GOOGLE
-    `;
+    googleSignInBtn.querySelector("span").textContent =
+      "CONTINUE WITH GOOGLE";
   }
 }
 
 
-// ============================================
-// SWITCH AUTHENTICATION MODE
-// ============================================
+// AUTH MODE
 
 function setMode(signup) {
   isSignupMode = signup;
 
   clearMessage();
-
   authForm.reset();
 
   nameField.hidden = !signup;
@@ -172,40 +156,28 @@ function setMode(signup) {
   confirmPasswordInput.required = signup;
 }
 
-signupTab.addEventListener("click", () => {
-  setMode(true);
-});
-
-signinTab.addEventListener("click", () => {
-  setMode(false);
-});
+signupTab.addEventListener("click", () => setMode(true));
+signinTab.addEventListener("click", () => setMode(false));
 
 
-// ============================================
 // SHOW / HIDE PASSWORD
-// ============================================
 
 document.querySelectorAll(".toggle-password").forEach(button => {
   button.addEventListener("click", () => {
-    const target = document.getElementById(
-      button.dataset.target
-    );
+    const input = document.getElementById(button.dataset.target);
 
-    const showing = target.type === "text";
+    const isVisible = input.type === "text";
 
-    target.type = showing ? "password" : "text";
-
-    button.textContent = showing ? "SHOW" : "HIDE";
+    input.type = isVisible ? "password" : "text";
+    button.textContent = isVisible ? "SHOW" : "HIDE";
   });
 });
 
 
-// ============================================
-// FRIENDLY FIREBASE ERRORS
-// ============================================
+// FRIENDLY ERROR MESSAGES
 
 function getFriendlyError(error) {
-  console.error("Authentication error:", error);
+  console.error("Firebase error:", error);
 
   switch (error.code) {
     case "auth/email-already-in-use":
@@ -220,7 +192,7 @@ function getFriendlyError(error) {
     case "auth/invalid-credential":
     case "auth/wrong-password":
     case "auth/user-not-found":
-      return "Incorrect email or password. Please try again.";
+      return "Incorrect email or password.";
 
     case "auth/popup-closed-by-user":
       return "Google sign-in was cancelled.";
@@ -229,35 +201,31 @@ function getFriendlyError(error) {
       return "Your browser blocked the Google sign-in popup.";
 
     case "auth/unauthorized-domain":
-      return "This website is not authorized in Firebase. Add your Vercel domain to Authorized domains.";
-
-    case "auth/network-request-failed":
-      return "Network error. Please check your internet connection.";
-
-    case "auth/too-many-requests":
-      return "Too many attempts. Please wait before trying again.";
+      return "This domain is not authorized in Firebase. Add your Vercel domain.";
 
     case "auth/operation-not-allowed":
       return "This sign-in method is not enabled in Firebase.";
 
+    case "auth/network-request-failed":
+      return "Network error. Check your internet connection.";
+
+    case "auth/too-many-requests":
+      return "Too many attempts. Please try again later.";
+
     default:
-      return "Something went wrong. Please try again.";
+      return "Authentication failed. Please try again.";
   }
 }
 
 
-// ============================================
-// REDIRECT AFTER SUCCESS
-// ============================================
+// REDIRECT
 
 function redirectToLandingPage() {
   window.location.replace(REDIRECT_URL);
 }
 
 
-// ============================================
 // EMAIL SIGN UP / SIGN IN
-// ============================================
 
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -292,10 +260,8 @@ authForm.addEventListener("submit", async (event) => {
   setLoading(true);
 
   try {
-
     if (isSignupMode) {
 
-      // CREATE NEW ACCOUNT
       const userCredential =
         await createUserWithEmailAndPassword(
           auth,
@@ -303,7 +269,6 @@ authForm.addEventListener("submit", async (event) => {
           password
         );
 
-      // SAVE USER NAME
       await updateProfile(userCredential.user, {
         displayName: name
       });
@@ -315,7 +280,6 @@ authForm.addEventListener("submit", async (event) => {
 
     } else {
 
-      // SIGN IN EXISTING ACCOUNT
       await signInWithEmailAndPassword(
         auth,
         email,
@@ -328,11 +292,9 @@ authForm.addEventListener("submit", async (event) => {
       );
     }
 
-    // REDIRECT AFTER SUCCESS
     redirectToLandingPage();
 
   } catch (error) {
-
     showMessage(getFriendlyError(error));
 
     authInProgress = false;
@@ -341,12 +303,9 @@ authForm.addEventListener("submit", async (event) => {
 });
 
 
-// ============================================
 // GOOGLE SIGN IN
-// ============================================
 
 googleSignInBtn.addEventListener("click", async () => {
-
   if (authInProgress) return;
 
   clearMessage();
@@ -363,7 +322,6 @@ googleSignInBtn.addEventListener("click", async () => {
       "success"
     );
 
-    // REDIRECT AFTER GOOGLE SIGN IN
     redirectToLandingPage();
 
   } catch (error) {
@@ -373,32 +331,23 @@ googleSignInBtn.addEventListener("click", async () => {
     authInProgress = false;
     setLoading(false);
   }
-
 });
 
 
-// ============================================
-// CHECK EXISTING AUTHENTICATION SESSION
-// ============================================
+// CHECK EXISTING SESSION
 
 onAuthStateChanged(auth, (user) => {
-
   if (!initialAuthCheck) return;
 
   initialAuthCheck = false;
 
-  // Redirect only when the initial session
-  // already contains an authenticated user.
   if (user && !authInProgress) {
     redirectToLandingPage();
   }
-
 });
 
 
-// ============================================
-// INITIAL PAGE
-// ============================================
+// INITIAL MODE
 
 setMode(true);
 ```
