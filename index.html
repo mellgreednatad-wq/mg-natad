@@ -1,442 +1,55 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#211a16">
-
-<title>Luxeaura Jewels | Create Your Account</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --dark: #211a16;
-  --brown: #382a21;
-  --gold: #c6a56b;
-  --cream: #f5eee3;
-  --white: #fffaf3;
+```css
+/* GOOGLE SIGN-IN */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 22px 0 15px;
+  color: #a99a85;
+  font-size: 9px;
+  letter-spacing: 2px;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ded2c0;
 }
 
-body {
-  min-height: 100vh;
-  font-family: 'Montserrat', sans-serif;
-  background: var(--dark);
+.google-button {
+  width: 100%;
+  min-height: 49px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 30px 15px;
-  overflow-x: hidden;
-}
-
-.background {
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(circle at 15% 20%, #c6a56b20, transparent 35%),
-    radial-gradient(circle at 85% 80%, #c6a56b15, transparent 35%);
-  pointer-events: none;
-}
-
-.container {
-  position: relative;
-  width: 100%;
-  max-width: 950px;
-  min-height: 590px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--cream);
-  overflow: hidden;
-  box-shadow: 0 25px 80px #0008;
-  animation: appear 1s ease;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.brand-panel {
-  background: linear-gradient(145deg, #382a21, #211a16);
-  color: var(--cream);
-  padding: 65px 45px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.brand-panel::before {
-  content: "L";
-  position: absolute;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 420px;
-  color: #c6a56b0b;
-  right: -30px;
-  bottom: -130px;
-}
-
-.brand-name {
-  font-family: 'Cormorant Garamond', serif;
-  color: var(--gold);
-  font-size: 35px;
-  letter-spacing: 3px;
-  margin-bottom: 55px;
-}
-
-.brand-panel small {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 10px;
-}
-
-.brand-panel h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(45px, 5vw, 65px);
-  font-weight: 400;
-  line-height: 1;
-  margin: 22px 0;
-}
-
-.brand-panel p {
-  color: #d3c7b8;
-  font-size: 12px;
-  line-height: 2;
-  max-width: 320px;
-}
-
-.brand-footer {
-  margin-top: 65px;
-  color: #a99a88;
-  font-size: 9px;
-  letter-spacing: 3px;
-}
-
-.form-panel {
-  padding: 65px 55px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.form-panel .eyebrow {
-  color: #a1814c;
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-bottom: 12px;
-}
-
-.form-panel h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 43px;
-  font-weight: 500;
-  color: var(--dark);
-}
-
-.description {
-  color: #82766b;
-  font-size: 11px;
-  margin: 10px 0 28px;
-  line-height: 1.8;
-}
-
-.input-group {
-  margin-bottom: 18px;
-}
-
-.input-group label {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  margin-bottom: 9px;
-  color: var(--brown);
-}
-
-.input-group input {
-  width: 100%;
-  padding: 14px 13px;
+  gap: 12px;
+  border: 1px solid #ded2c0;
   background: transparent;
-  border: 1px solid #d5c5af;
-  outline: none;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 12px;
-  color: var(--dark);
-  transition: .3s;
-}
-
-.input-group input:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px #c6a56b18;
-}
-
-.password-wrap {
-  position: relative;
-}
-
-.password-wrap input {
-  padding-right: 55px;
-}
-
-.toggle-password {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  background: none;
-  color: #8b765b;
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.main-button {
-  width: 100%;
-  padding: 16px;
-  border: 1px solid var(--gold);
-  background: var(--dark);
-  color: var(--gold);
+  color: #382a21;
   font-family: 'Montserrat', sans-serif;
   font-size: 10px;
-  letter-spacing: 3px;
-  cursor: pointer;
-  transition: .3s;
-  margin-top: 8px;
-}
-
-.main-button:hover {
-  background: var(--gold);
-  color: var(--dark);
-}
-
-.main-button:disabled {
-  opacity: .6;
-  cursor: wait;
-}
-
-.switch {
-  text-align: center;
-  font-size: 11px;
-  color: #82766b;
-  margin-top: 25px;
-}
-
-.switch a {
-  color: #a1814c;
-  text-decoration: none;
   font-weight: 600;
-  cursor: pointer;
-}
-
-.message {
-  font-size: 11px;
-  line-height: 1.6;
-  margin-top: 15px;
-  min-height: 18px;
-  text-align: center;
-}
-
-.message.error {
-  color: #a13d32;
-}
-
-.message.success {
-  color: #46734b;
-}
-
-.back-link {
-  text-align: center;
-  margin-top: 30px;
-}
-
-.back-link a {
-  text-decoration: none;
-  color: #a1814c;
-  font-size: 10px;
   letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
 }
 
-.hidden {
-  display: none;
+.google-button:hover {
+  background: #f1e8d9;
+  border-color: #c6a56b;
+  transform: translateY(-2px);
 }
 
-@media(max-width: 700px) {
-  body {
-    padding: 20px 12px;
-  }
-
-  .container {
-    grid-template-columns: 1fr;
-    max-width: 440px;
-  }
-
-  .brand-panel {
-    padding: 35px 30px;
-    min-height: 250px;
-  }
-
-  .brand-name {
-    margin-bottom: 25px;
-    font-size: 29px;
-  }
-
-  .brand-panel h1 {
-    font-size: 43px;
-    margin: 12px 0;
-  }
-
-  .brand-panel p {
-    font-size: 11px;
-  }
-
-  .brand-footer {
-    margin-top: 25px;
-  }
-
-  .form-panel {
-    padding: 40px 30px;
-  }
-
-  .form-panel h2 {
-    font-size: 38px;
-  }
+.google-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
 }
-</style>
-</head>
 
-<body>
-
-<div class="background"></div>
-
-<main class="container">
-
-  <section class="brand-panel">
-    <div class="brand-name">Luxeaura Jewels</div>
-
-    <small>WHERE BEAUTY MEETS ELEGANCE</small>
-
-    <h1>Elegance<br>Begins With You.</h1>
-
-    <p>
-      Discover timeless jewelry designed to celebrate
-      your beauty, individuality, and unforgettable moments.
-    </p>
-
-    <div class="brand-footer">
-      TIMELESS BEAUTY · LASTING MEMORIES
-    </div>
-  </section>
-
-  <section class="form-panel">
-
-    <form id="signupForm">
-      <div class="eyebrow">JOIN OUR COLLECTION</div>
-      <h2>Create Account</h2>
-
-      <p class="description">
-        Become part of Luxeaura and discover your own elegance.
-      </p>
-
-      <div class="input-group">
-        <label>FULL NAME</label>
-        <input type="text" id="signupName"
-          placeholder="Enter your full name"
-          autocomplete="name" required>
-      </div>
-
-      <div class="input-group">
-        <label>EMAIL ADDRESS</label>
-        <input type="email" id="signupEmail"
-          placeholder="Enter your email"
-          autocomplete="email" required>
-      </div>
-
-      <div class="input-group">
-        <label>PASSWORD</label>
-        <div class="password-wrap">
-          <input type="password" id="signupPassword"
-            placeholder="Create a password"
-            autocomplete="new-password"
-            minlength="6" required>
-          <button type="button" class="toggle-password"
-            data-target="signupPassword">SHOW</button>
-        </div>
-      </div>
-
-      <button type="submit" class="main-button" id="signupButton">
-        CREATE ACCOUNT
-      </button>
-
-      <div class="message" id="signupMessage"></div>
-
-      <div class="switch">
-        Already have an account?
-        <a id="showLogin">Sign In</a>
-      </div>
-    </form>
-
-    <form id="loginForm" class="hidden">
-      <div class="eyebrow">WELCOME BACK</div>
-      <h2>Welcome Back.</h2>
-
-      <p class="description">
-        Sign in to continue your Luxeaura experience.
-      </p>
-
-      <div class="input-group">
-        <label>EMAIL ADDRESS</label>
-        <input type="email" id="loginEmail"
-          placeholder="Enter your email"
-          autocomplete="email" required>
-      </div>
-
-      <div class="input-group">
-        <label>PASSWORD</label>
-        <div class="password-wrap">
-          <input type="password" id="loginPassword"
-            placeholder="Enter your password"
-            autocomplete="current-password" required>
-          <button type="button" class="toggle-password"
-            data-target="loginPassword">SHOW</button>
-        </div>
-      </div>
-
-      <button type="submit" class="main-button" id="loginButton">
-        SIGN IN
-      </button>
-
-      <div class="message" id="loginMessage"></div>
-
-      <div class="switch">
-        New to Luxeaura?
-        <a id="showSignup">Create Account</a>
-      </div>
-    </form>
-
-    <div class="back-link">
-      <a href="https://mg-natad.vercel.app/">
-        ← BACK TO LUXEAURA JEWELS
-      </a>
-    </div>
-
-  </section>
-</main>
-
-<script type="module" src="script.js"></script>
-
-</body>
-</html>
+.google-icon {
+  width: 18px;
+  height: 18px;
+}
+```
