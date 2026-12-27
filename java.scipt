@@ -1,442 +1,479 @@
+```javascript
+// ==========================================
+// LUXEAURA JEWELS
+// FIREBASE AUTHENTICATION
+// Firebase SDK 10.12.5
+// ==========================================
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#211a16">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
-<title>Luxeaura Jewels | Create Your Account</title>
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile,
+  GoogleAuthProvider,
+  signInWithPopup
+} from
+"https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+// ==========================================
+// FIREBASE CONFIGURATION
+// ==========================================
 
-<style>
-:root {
-  --dark: #211a16;
-  --brown: #382a21;
-  --gold: #c6a56b;
-  --cream: #f5eee3;
-  --white: #fffaf3;
+const firebaseConfig = {
+  apiKey: "AIzaSyDuBPlmE7erUUx7hQ9SZBYHAzQCcyvZ7bI",
+  authDomain: "luxeaura-708ac.firebaseapp.com",
+  projectId: "luxeaura-708ac",
+  storageBucket: "luxeaura-708ac.firebasestorage.app",
+  messagingSenderId: "448306435177",
+  appId: "1:448306435177:web:b3c39e4629cd8d335fbef8",
+  measurementId: "G-ZWG8ZPNH77"
+};
+
+// ==========================================
+// INITIALIZE FIREBASE
+// ==========================================
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const googleProvider = new GoogleAuthProvider();
+
+googleProvider.setCustomParameters({
+  prompt: "select_account"
+});
+
+// ==========================================
+// WEBSITE URLS
+// ==========================================
+
+const LANDING_URL =
+"https://sites.google.com/view/mellgreedmnatad/home";
+
+// ==========================================
+// GET HTML ELEMENTS
+// ==========================================
+
+const signupForm = document.getElementById("signupForm");
+const loginForm = document.getElementById("loginForm");
+
+const signupName = document.getElementById("signupName");
+const signupEmail = document.getElementById("signupEmail");
+const signupPassword = document.getElementById("signupPassword");
+
+const loginEmail = document.getElementById("loginEmail");
+const loginPassword = document.getElementById("loginPassword");
+
+const signupButton = document.getElementById("signupButton");
+const loginButton = document.getElementById("loginButton");
+const googleButton = document.getElementById("googleSignIn");
+
+const signupMessage = document.getElementById("signupMessage");
+const loginMessage = document.getElementById("loginMessage");
+const googleMessage = document.getElementById("googleMessage");
+
+const formTitle = document.getElementById("formTitle");
+const formSubtitle = document.getElementById("formSubtitle");
+const switchText = document.getElementById("switchText");
+
+// ==========================================
+// MESSAGE SYSTEM
+// ==========================================
+
+function showMessage(element, message, type) {
+  if (!element) return;
+
+  element.textContent = message;
+  element.className = `message show ${type}`;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+function clearMessages() {
+  [
+    signupMessage,
+    loginMessage,
+    googleMessage
+  ].forEach(element => {
+    element.textContent = "";
+    element.className = "message";
+  });
 }
 
-body {
-  min-height: 100vh;
-  font-family: 'Montserrat', sans-serif;
-  background: var(--dark);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 30px 15px;
-  overflow-x: hidden;
+// ==========================================
+// ERROR HANDLING
+// ==========================================
+
+function getErrorMessage(error) {
+
+  console.error("Authentication error:", error.code, error.message);
+
+  const errors = {
+    "auth/email-already-in-use":
+      "This email already has an account. Please sign in.",
+
+    "auth/invalid-email":
+      "Please enter a valid email address.",
+
+    "auth/weak-password":
+      "Your password must contain at least 6 characters.",
+
+    "auth/user-not-found":
+      "No account was found with this email.",
+
+    "auth/wrong-password":
+      "Incorrect password. Please try again.",
+
+    "auth/invalid-credential":
+      "Incorrect email or password.",
+
+    "auth/too-many-requests":
+      "Too many attempts. Please try again later.",
+
+    "auth/network-request-failed":
+      "Network error. Check your internet connection.",
+
+    "auth/operation-not-allowed":
+      "This sign-in method is not enabled in Firebase.",
+
+    "auth/unauthorized-domain":
+      "This website domain is not authorized in Firebase.",
+
+    "auth/popup-closed-by-user":
+      "Google sign-in was cancelled.",
+
+    "auth/popup-blocked":
+      "Your browser blocked the Google popup. Allow popups and try again.",
+
+    "auth/cancelled-popup-request":
+      "Another sign-in popup is already open.",
+
+    "auth/account-exists-with-different-credential":
+      "An account already exists with this email using another sign-in method. Sign in using that method first.",
+
+    "auth/user-disabled":
+      "This account has been disabled."
+  };
+
+  return errors[error.code] ||
+    "Something went wrong. Please try again.";
 }
 
-.background {
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(circle at 15% 20%, #c6a56b20, transparent 35%),
-    radial-gradient(circle at 85% 80%, #c6a56b15, transparent 35%);
-  pointer-events: none;
+// ==========================================
+// BUTTON LOADING
+// ==========================================
+
+function setLoading(button, loading, text) {
+  button.disabled = loading;
+  button.textContent = loading ? "PLEASE WAIT..." : text;
 }
 
-.container {
-  position: relative;
-  width: 100%;
-  max-width: 950px;
-  min-height: 590px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--cream);
-  overflow: hidden;
-  box-shadow: 0 25px 80px #0008;
-  animation: appear 1s ease;
+// ==========================================
+// REDIRECT
+// ==========================================
+
+function redirectToLanding() {
+  window.location.replace(LANDING_URL);
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+// ==========================================
+// SWITCH SIGNUP / LOGIN
+// ==========================================
+
+function showSignup() {
+
+  clearMessages();
+
+  signupForm.classList.remove("hidden");
+  loginForm.classList.add("hidden");
+
+  formTitle.textContent = "Create Account.";
+
+  formSubtitle.textContent =
+    "Begin your journey with timeless elegance.";
+
+  switchText.innerHTML = `
+    Already have an account?
+    <button type="button" id="showLogin">Sign In</button>
+  `;
+
+  document.getElementById("showLogin")
+    .addEventListener("click", showLogin);
 }
 
-.brand-panel {
-  background: linear-gradient(145deg, #382a21, #211a16);
-  color: var(--cream);
-  padding: 65px 45px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
+function showLogin() {
+
+  clearMessages();
+
+  signupForm.classList.add("hidden");
+  loginForm.classList.remove("hidden");
+
+  formTitle.textContent = "Welcome Back.";
+
+  formSubtitle.textContent =
+    "Sign in to continue your Luxeaura experience.";
+
+  switchText.innerHTML = `
+    New to Luxeaura?
+    <button type="button" id="showSignup">Create Account</button>
+  `;
+
+  document.getElementById("showSignup")
+    .addEventListener("click", showSignup);
 }
 
-.brand-panel::before {
-  content: "L";
-  position: absolute;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 420px;
-  color: #c6a56b0b;
-  right: -30px;
-  bottom: -130px;
-}
+document.getElementById("showLogin")
+  .addEventListener("click", showLogin);
 
-.brand-name {
-  font-family: 'Cormorant Garamond', serif;
-  color: var(--gold);
-  font-size: 35px;
-  letter-spacing: 3px;
-  margin-bottom: 55px;
-}
+// ==========================================
+// SHOW / HIDE PASSWORD
+// ==========================================
 
-.brand-panel small {
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 10px;
-}
+document.querySelectorAll(".toggle-password").forEach(button => {
 
-.brand-panel h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(45px, 5vw, 65px);
-  font-weight: 400;
-  line-height: 1;
-  margin: 22px 0;
-}
+  button.addEventListener("click", () => {
 
-.brand-panel p {
-  color: #d3c7b8;
-  font-size: 12px;
-  line-height: 2;
-  max-width: 320px;
-}
+    const input = document.getElementById(
+      button.dataset.target
+    );
 
-.brand-footer {
-  margin-top: 65px;
-  color: #a99a88;
-  font-size: 9px;
-  letter-spacing: 3px;
-}
+    if (!input) return;
 
-.form-panel {
-  padding: 65px 55px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
+    const isHidden = input.type === "password";
 
-.form-panel .eyebrow {
-  color: #a1814c;
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-bottom: 12px;
-}
+    input.type = isHidden ? "text" : "password";
 
-.form-panel h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 43px;
-  font-weight: 500;
-  color: var(--dark);
-}
+    button.textContent = isHidden ? "HIDE" : "SHOW";
 
-.description {
-  color: #82766b;
-  font-size: 11px;
-  margin: 10px 0 28px;
-  line-height: 1.8;
-}
+  });
 
-.input-group {
-  margin-bottom: 18px;
-}
+});
 
-.input-group label {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  margin-bottom: 9px;
-  color: var(--brown);
-}
+// ==========================================
+// EMAIL SIGNUP
+// ==========================================
 
-.input-group input {
-  width: 100%;
-  padding: 14px 13px;
-  background: transparent;
-  border: 1px solid #d5c5af;
-  outline: none;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 12px;
-  color: var(--dark);
-  transition: .3s;
-}
+signupForm.addEventListener("submit", async event => {
 
-.input-group input:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px #c6a56b18;
-}
+  event.preventDefault();
 
-.password-wrap {
-  position: relative;
-}
+  clearMessages();
 
-.password-wrap input {
-  padding-right: 55px;
-}
+  const name = signupName.value.trim();
+  const email = signupEmail.value.trim();
+  const password = signupPassword.value;
 
-.toggle-password {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  background: none;
-  color: #8b765b;
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.main-button {
-  width: 100%;
-  padding: 16px;
-  border: 1px solid var(--gold);
-  background: var(--dark);
-  color: var(--gold);
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
-  letter-spacing: 3px;
-  cursor: pointer;
-  transition: .3s;
-  margin-top: 8px;
-}
-
-.main-button:hover {
-  background: var(--gold);
-  color: var(--dark);
-}
-
-.main-button:disabled {
-  opacity: .6;
-  cursor: wait;
-}
-
-.switch {
-  text-align: center;
-  font-size: 11px;
-  color: #82766b;
-  margin-top: 25px;
-}
-
-.switch a {
-  color: #a1814c;
-  text-decoration: none;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.message {
-  font-size: 11px;
-  line-height: 1.6;
-  margin-top: 15px;
-  min-height: 18px;
-  text-align: center;
-}
-
-.message.error {
-  color: #a13d32;
-}
-
-.message.success {
-  color: #46734b;
-}
-
-.back-link {
-  text-align: center;
-  margin-top: 30px;
-}
-
-.back-link a {
-  text-decoration: none;
-  color: #a1814c;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-.hidden {
-  display: none;
-}
-
-@media(max-width: 700px) {
-  body {
-    padding: 20px 12px;
+  if (name.length < 2) {
+    showMessage(
+      signupMessage,
+      "Please enter your full name.",
+      "error"
+    );
+    return;
   }
 
-  .container {
-    grid-template-columns: 1fr;
-    max-width: 440px;
+  if (password.length < 6) {
+    showMessage(
+      signupMessage,
+      "Password must contain at least 6 characters.",
+      "error"
+    );
+    return;
   }
 
-  .brand-panel {
-    padding: 35px 30px;
-    min-height: 250px;
+  setLoading(
+    signupButton,
+    true,
+    "CREATE MY ACCOUNT ↗"
+  );
+
+  try {
+
+    const result = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await updateProfile(result.user, {
+      displayName: name
+    });
+
+    showMessage(
+      signupMessage,
+      `Welcome to Luxeaura, ${name}! Redirecting...`,
+      "success"
+    );
+
+    signupForm.reset();
+
+    setTimeout(redirectToLanding, 1200);
+
+  } catch (error) {
+
+    showMessage(
+      signupMessage,
+      getErrorMessage(error),
+      "error"
+    );
+
+    setLoading(
+      signupButton,
+      false,
+      "CREATE MY ACCOUNT ↗"
+    );
+
   }
 
-  .brand-name {
-    margin-bottom: 25px;
-    font-size: 29px;
+});
+
+// ==========================================
+// EMAIL LOGIN
+// ==========================================
+
+loginForm.addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  clearMessages();
+
+  const email = loginEmail.value.trim();
+  const password = loginPassword.value;
+
+  setLoading(
+    loginButton,
+    true,
+    "SIGN IN ↗"
+  );
+
+  try {
+
+    const result = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const name = result.user.displayName;
+
+    showMessage(
+      loginMessage,
+      `Welcome back${name ? ", " + name : ""}! Redirecting...`,
+      "success"
+    );
+
+    loginForm.reset();
+
+    setTimeout(redirectToLanding, 1200);
+
+  } catch (error) {
+
+    showMessage(
+      loginMessage,
+      getErrorMessage(error),
+      "error"
+    );
+
+    setLoading(
+      loginButton,
+      false,
+      "SIGN IN ↗"
+    );
+
   }
 
-  .brand-panel h1 {
-    font-size: 43px;
-    margin: 12px 0;
+});
+
+// ==========================================
+// GOOGLE SIGN-IN
+// ==========================================
+
+googleButton.addEventListener("click", async () => {
+
+  clearMessages();
+
+  googleButton.disabled = true;
+  googleButton.textContent = "CONNECTING TO GOOGLE...";
+
+  try {
+
+    const result = await signInWithPopup(
+      auth,
+      googleProvider
+    );
+
+    const user = result.user;
+
+    showMessage(
+      googleMessage,
+      `Welcome${user.displayName ? ", " + user.displayName : ""}! Redirecting...`,
+      "success"
+    );
+
+    setTimeout(redirectToLanding, 1200);
+
+  } catch (error) {
+
+    showMessage(
+      googleMessage,
+      getErrorMessage(error),
+      "error"
+    );
+
+    googleButton.disabled = false;
+
+    googleButton.innerHTML = `
+      <svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.93c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.4 37.98 46.98 31.85 46.98 24.55z"/>
+        <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.47 0 11.92-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      CONTINUE WITH GOOGLE
+    `;
+
   }
 
-  .brand-panel p {
-    font-size: 11px;
-  }
+});
 
-  .brand-footer {
-    margin-top: 25px;
-  }
+// ==========================================
+// SELECTED PRODUCT
+// ==========================================
 
-  .form-panel {
-    padding: 40px 30px;
-  }
+const selectedProduct =
+  document.getElementById("selectedProduct");
 
-  .form-panel h2 {
-    font-size: 38px;
-  }
+const productName =
+  document.getElementById("productName");
+
+const params = new URLSearchParams(
+  window.location.search
+);
+
+const product = params.get("product");
+
+const allowedProducts = [
+  "Golden Elegance",
+  "Heart of Love",
+  "Classic Shine"
+];
+
+if (
+  product &&
+  allowedProducts.includes(product) &&
+  selectedProduct &&
+  productName
+) {
+
+  productName.textContent = product;
+
+  selectedProduct.classList.add("show");
+
 }
-</style>
-</head>
 
-<body>
+// ==========================================
+// INITIALIZED
+// ==========================================
 
-<div class="background"></div>
-
-<main class="container">
-
-  <section class="brand-panel">
-    <div class="brand-name">Luxeaura Jewels</div>
-
-    <small>WHERE BEAUTY MEETS ELEGANCE</small>
-
-    <h1>Elegance<br>Begins With You.</h1>
-
-    <p>
-      Discover timeless jewelry designed to celebrate
-      your beauty, individuality, and unforgettable moments.
-    </p>
-
-    <div class="brand-footer">
-      TIMELESS BEAUTY · LASTING MEMORIES
-    </div>
-  </section>
-
-  <section class="form-panel">
-
-    <form id="signupForm">
-      <div class="eyebrow">JOIN OUR COLLECTION</div>
-      <h2>Create Account</h2>
-
-      <p class="description">
-        Become part of Luxeaura and discover your own elegance.
-      </p>
-
-      <div class="input-group">
-        <label>FULL NAME</label>
-        <input type="text" id="signupName"
-          placeholder="Enter your full name"
-          autocomplete="name" required>
-      </div>
-
-      <div class="input-group">
-        <label>EMAIL ADDRESS</label>
-        <input type="email" id="signupEmail"
-          placeholder="Enter your email"
-          autocomplete="email" required>
-      </div>
-
-      <div class="input-group">
-        <label>PASSWORD</label>
-        <div class="password-wrap">
-          <input type="password" id="signupPassword"
-            placeholder="Create a password"
-            autocomplete="new-password"
-            minlength="6" required>
-          <button type="button" class="toggle-password"
-            data-target="signupPassword">SHOW</button>
-        </div>
-      </div>
-
-      <button type="submit" class="main-button" id="signupButton">
-        CREATE ACCOUNT
-      </button>
-
-      <div class="message" id="signupMessage"></div>
-
-      <div class="switch">
-        Already have an account?
-        <a id="showLogin">Sign In</a>
-      </div>
-    </form>
-
-    <form id="loginForm" class="hidden">
-      <div class="eyebrow">WELCOME BACK</div>
-      <h2>Welcome Back.</h2>
-
-      <p class="description">
-        Sign in to continue your Luxeaura experience.
-      </p>
-
-      <div class="input-group">
-        <label>EMAIL ADDRESS</label>
-        <input type="email" id="loginEmail"
-          placeholder="Enter your email"
-          autocomplete="email" required>
-      </div>
-
-      <div class="input-group">
-        <label>PASSWORD</label>
-        <div class="password-wrap">
-          <input type="password" id="loginPassword"
-            placeholder="Enter your password"
-            autocomplete="current-password" required>
-          <button type="button" class="toggle-password"
-            data-target="loginPassword">SHOW</button>
-        </div>
-      </div>
-
-      <button type="submit" class="main-button" id="loginButton">
-        SIGN IN
-      </button>
-
-      <div class="message" id="loginMessage"></div>
-
-      <div class="switch">
-        New to Luxeaura?
-        <a id="showSignup">Create Account</a>
-      </div>
-    </form>
-
-    <div class="back-link">
-      <a href="https://mg-natad.vercel.app/">
-        ← BACK TO LUXEAURA JEWELS
-      </a>
-    </div>
-
-  </section>
-</main>
-
-<script type="module" src="script.js"></script>
-
-</body>
-</html>
+console.log("LUXEAURA JEWELS authentication initialized.");
+```
