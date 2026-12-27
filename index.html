@@ -2,445 +2,637 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#17120f">
-<title>LUXE AURA | Create Your Account</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#211813">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <title>LUXE AURA | Create Your Account</title>
 
-<style>
-:root {
-  --bg:#17120f;
-  --panel:#211914;
-  --gold:#c8a875;
-  --cream:#f4eee5;
-  --muted:#aa9c8e;
-  --line:rgba(200,168,117,.25);
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-* { margin:0; padding:0; box-sizing:border-box; }
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-html { scroll-behavior:smooth; }
+  <style>
+    :root {
+      --dark: #211813;
+      --dark-soft: #30231c;
+      --gold: #c7a36a;
+      --gold-light: #e5c994;
+      --cream: #f5efe6;
+      --muted: #b7a99b;
+      --white: #fffaf3;
+    }
 
-body {
-  min-height:100vh;
-  background:var(--bg);
-  color:var(--cream);
-  font-family:'DM Sans',sans-serif;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-a { text-decoration:none; color:inherit; }
+    html {
+      scroll-behavior: smooth;
+    }
 
-.page {
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-}
+    body {
+      min-height: 100vh;
+      background: var(--dark);
+      color: var(--cream);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
 
-.visual {
-  min-height:100vh;
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  align-items:flex-end;
-  padding:65px;
-  background:
-    linear-gradient(0deg,rgba(15,10,8,.85),rgba(15,10,8,.1)),
-    url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1500&q=90")
-    center/cover;
-}
+    button, input {
+      font: inherit;
+    }
 
-.visual::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:rgba(0,0,0,.08);
-  animation:zoom 15s ease-in-out infinite alternate;
-}
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+    }
 
-.visual::after {
-  content:"";
-  position:absolute;
-  inset:22px;
-  border:1px solid rgba(200,168,117,.4);
-  pointer-events:none;
-}
+    /* IMAGE SIDE */
 
-@keyframes zoom {
-  from { transform:scale(1); }
-  to { transform:scale(1.09); }
-}
+    .visual {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(24, 17, 13, 0.05),
+          rgba(24, 17, 13, 0.78)
+        ),
+        url("https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1400&q=90")
+        center / cover no-repeat;
+      animation: revealImage 1.2s ease both;
+    }
 
-.visual-content {
-  position:relative;
-  z-index:2;
-  animation:fadeUp 1.2s ease both;
-}
+    .visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(199, 163, 106, 0.12),
+        transparent 45%,
+        rgba(0, 0, 0, 0.35)
+      );
+    }
 
-.visual small {
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:5px;
-}
+    .visual-content {
+      position: absolute;
+      z-index: 2;
+      left: 9%;
+      right: 9%;
+      bottom: 11%;
+      animation: fadeUp 1.2s 0.3s both;
+    }
 
-.visual h1 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(60px,7vw,105px);
-  font-weight:400;
-  line-height:.88;
-  margin:22px 0;
-}
+    .visual-label {
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
 
-.visual h1 em {
-  color:var(--gold);
-  font-weight:400;
-}
+    .visual h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(48px, 6vw, 84px);
+      font-weight: 400;
+      line-height: 0.95;
+      max-width: 520px;
+    }
 
-.visual p {
-  max-width:350px;
-  color:#e0d4c7;
-  font-size:12px;
-  line-height:2;
-}
+    .visual h1 span {
+      color: var(--gold-light);
+      font-style: italic;
+    }
 
-.form-side {
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:55px 9%;
-  background:
-    radial-gradient(circle at 80% 10%,rgba(200,168,117,.07),transparent 35%),
-    var(--bg);
-}
+    .visual-description {
+      max-width: 360px;
+      margin-top: 25px;
+      color: rgba(255, 250, 243, 0.75);
+      font-size: 12px;
+      line-height: 2;
+      letter-spacing: 0.5px;
+    }
 
-.form-wrap {
-  width:100%;
-  max-width:440px;
-  animation:fadeUp 1s ease both;
-}
+    .visual-line {
+      width: 55px;
+      height: 1px;
+      background: var(--gold);
+      margin-top: 28px;
+    }
 
-.brand {
-  text-align:center;
-  margin-bottom:42px;
-}
+    /* FORM SIDE */
 
-.brand a {
-  font-family:'Cormorant Garamond',serif;
-  font-size:34px;
-  letter-spacing:7px;
-  color:var(--gold);
-}
+    .form-side {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 55px 8%;
+      position: relative;
+      background:
+        radial-gradient(
+          circle at 80% 10%,
+          rgba(199, 163, 106, 0.10),
+          transparent 35%
+        ),
+        var(--dark);
+      animation: fadeIn 1s ease both;
+    }
 
-.brand p {
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:4px;
-  margin-top:9px;
-}
+    .form-wrapper {
+      width: 100%;
+      max-width: 410px;
+    }
 
-.heading { margin-bottom:27px; }
+    .brand {
+      text-align: center;
+      margin-bottom: 45px;
+    }
 
-.heading small {
-  color:var(--gold);
-  letter-spacing:3px;
-  font-size:9px;
-}
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(199, 163, 106, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      color: var(--gold-light);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+    }
 
-.heading h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:49px;
-  font-weight:400;
-  margin-top:9px;
-}
+    .brand-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 27px;
+      letter-spacing: 5px;
+      font-weight: 500;
+    }
 
-.heading p {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-  margin-top:7px;
-}
+    .brand-tagline {
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      margin-top: 8px;
+    }
 
-.tabs {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  border-bottom:1px solid var(--line);
-  margin-bottom:25px;
-}
+    .form-heading {
+      text-align: center;
+      margin-bottom: 27px;
+    }
 
-.tab {
-  background:none;
-  border:0;
-  color:#8f8276;
-  padding:14px 5px;
-  cursor:pointer;
-  font-size:10px;
-  letter-spacing:2px;
-  border-bottom:2px solid transparent;
-  transition:.3s;
-}
+    .form-heading h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 42px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
 
-.tab.active {
-  color:var(--gold);
-  border-color:var(--gold);
-}
+    .form-heading p {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+    }
 
-.field { margin-bottom:18px; }
+    /* TABS */
 
-.field label {
-  display:block;
-  color:#d8cbbd;
-  font-size:10px;
-  letter-spacing:1.5px;
-  margin-bottom:9px;
-}
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid rgba(255,255,255,0.13);
+      margin-bottom: 27px;
+    }
 
-.field input {
-  width:100%;
-  background:var(--panel);
-  border:1px solid rgba(200,168,117,.2);
-  outline:none;
-  color:var(--cream);
-  padding:16px;
-  font-family:inherit;
-  font-size:12px;
-  transition:.3s;
-}
+    .tab {
+      background: transparent;
+      border: none;
+      color: #8f8175;
+      padding: 13px 5px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.3s;
+    }
 
-.field input:focus {
-  border-color:var(--gold);
-  box-shadow:0 0 0 3px rgba(200,168,117,.08);
-}
+    .tab::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
 
-.field input::placeholder { color:#786d62; }
+    .tab.active {
+      color: var(--gold-light);
+    }
 
-.password-wrap { position:relative; }
+    .tab.active::after {
+      transform: scaleX(1);
+    }
 
-.password-wrap input { padding-right:65px; }
+    /* INPUTS */
 
-.show-password {
-  position:absolute;
-  right:13px;
-  top:50%;
-  transform:translateY(-50%);
-  background:none;
-  border:0;
-  color:var(--gold);
-  font-size:9px;
-  cursor:pointer;
-}
+    .field {
+      margin-bottom: 18px;
+      animation: fadeUp 0.45s ease both;
+    }
 
-.submit-btn {
-  width:100%;
-  border:0;
-  background:var(--gold);
-  color:#17120f;
-  padding:17px;
-  margin-top:8px;
-  cursor:pointer;
-  font-size:10px;
-  letter-spacing:2.5px;
-  font-weight:600;
-  transition:.35s;
-}
+    .field label {
+      display: block;
+      color: #d7c7b5;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      margin-bottom: 9px;
+      text-transform: uppercase;
+    }
 
-.submit-btn:hover {
-  background:var(--cream);
-  transform:translateY(-3px);
-}
+    .field input {
+      width: 100%;
+      height: 49px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.035);
+      color: var(--white);
+      outline: none;
+      padding: 0 15px;
+      font-size: 12px;
+      transition: border 0.3s, background 0.3s;
+    }
 
-.submit-btn:disabled {
-  opacity:.6;
-  cursor:wait;
-  transform:none;
-}
+    .field input:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.065);
+    }
 
-.message {
-  display:none;
-  padding:13px;
-  margin:15px 0;
-  font-size:11px;
-  line-height:1.6;
-  border:1px solid var(--line);
-}
+    .field input::placeholder {
+      color: #75685e;
+    }
 
-.message.show { display:block; }
-.message.error { color:#f0a49b; border-color:rgba(240,164,155,.35); }
-.message.success { color:#c8d8ad; border-color:rgba(200,216,173,.35); }
+    .password-wrap {
+      position: relative;
+    }
 
-.form-footer {
-  text-align:center;
-  margin-top:25px;
-  color:var(--muted);
-  font-size:10px;
-  line-height:2;
-}
+    .password-wrap input {
+      padding-right: 65px;
+    }
 
-.form-footer a { color:var(--gold); }
+    .toggle-password {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 10px;
+      cursor: pointer;
+    }
 
-.back-link {
-  display:block;
-  text-align:center;
-  margin-top:28px;
-  color:#a99b8c;
-  font-size:9px;
-  letter-spacing:2px;
-  transition:.3s;
-}
+    /* MESSAGE */
 
-.back-link:hover { color:var(--gold); }
+    #message {
+      display: none;
+      padding: 12px 14px;
+      font-size: 11px;
+      line-height: 1.6;
+      margin: 17px 0;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
 
-@keyframes fadeUp {
-  from { opacity:0; transform:translateY(25px); }
-  to { opacity:1; transform:translateY(0); }
-}
+    #message.error {
+      display: block;
+      color: #f0b6a9;
+      border-color: rgba(240, 182, 169, 0.35);
+      background: rgba(180, 70, 55, 0.08);
+    }
 
-@media(max-width:850px) {
-  .page { grid-template-columns:1fr; }
-  .visual {
-    min-height:300px;
-    padding:40px;
-  }
-  .visual::after { inset:12px; }
-  .visual h1 { font-size:60px; }
-  .form-side { min-height:auto; padding:55px 8%; }
-}
+    #message.success {
+      display: block;
+      color: #e5c994;
+      border-color: rgba(199, 163, 106, 0.4);
+      background: rgba(199, 163, 106, 0.08);
+    }
 
-@media(max-width:480px) {
-  .visual { min-height:260px; padding:35px; }
-  .visual h1 { font-size:51px; }
-  .form-side { padding:45px 7%; }
-  .heading h2 { font-size:42px; }
-  .brand { margin-bottom:35px; }
-}
+    /* SUBMIT BUTTON */
 
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms !important;
-    transition-duration:.01ms !important;
-    scroll-behavior:auto !important;
-  }
-}
-</style>
+    .submit-btn {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 8px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #211813;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: transparent;
+      color: var(--gold-light);
+      box-shadow: 0 8px 30px rgba(199, 163, 106, 0.12);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 27px;
+      color: #8f8175;
+      font-size: 10px;
+      letter-spacing: 0.6px;
+      line-height: 1.8;
+    }
+
+    .footer-note a {
+      color: var(--gold-light);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-note a:hover {
+      color: white;
+    }
+
+    .copyright {
+      text-align: center;
+      color: #66594f;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      margin-top: 35px;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes revealImage {
+      from {
+        opacity: 0;
+        transform: scale(1.04);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .visual {
+        min-height: 330px;
+      }
+
+      .visual-content {
+        bottom: 35px;
+      }
+
+      .visual h1 {
+        font-size: 54px;
+      }
+
+      .form-side {
+        min-height: auto;
+        padding: 55px 25px 65px;
+      }
+
+      .brand {
+        margin-bottom: 35px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .visual {
+        min-height: 270px;
+      }
+
+      .visual h1 {
+        font-size: 43px;
+      }
+
+      .visual-description {
+        font-size: 10px;
+        margin-top: 15px;
+      }
+
+      .form-heading h2 {
+        font-size: 36px;
+      }
+
+      .form-side {
+        padding: 45px 23px 55px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<main class="page">
+  <main class="page">
 
-  <section class="visual">
-    <div class="visual-content">
-      <small>THE ART OF ELEGANCE</small>
-      <h1>Wear Your<br><em>Radiance.</em></h1>
-      <p>
-        Discover the beauty of timeless jewelry.
-        A world of elegance, individuality, and
-        meaningful details awaits.
-      </p>
-    </div>
-  </section>
+    <!-- LEFT IMAGE PANEL -->
+    <section class="visual">
+      <div class="visual-content">
+        <p class="visual-label">The Art of Adornment</p>
 
-  <section class="form-side">
-    <div class="form-wrap">
+        <h1>
+          Elegance<br>
+          in Every <span>Detail.</span>
+        </h1>
 
-      <div class="brand">
-        <a href="#">LUXE AURA</a>
-        <p>TIMELESS BEAUTY · ETERNAL ELEGANCE</p>
-      </div>
-
-      <div class="heading">
-        <small>WELCOME TO LUXE AURA</small>
-        <h2 id="formTitle">Create Account.</h2>
-        <p id="formSubtitle">
-          Begin your journey into timeless elegance.
+        <p class="visual-description">
+          Discover timeless pieces designed to celebrate
+          individuality, beauty, and the art of refined living.
         </p>
+
+        <div class="visual-line"></div>
       </div>
+    </section>
 
-      <div class="tabs">
-        <button class="tab active" id="signupTab" type="button">
-          CREATE ACCOUNT
-        </button>
-        <button class="tab" id="signinTab" type="button">
-          SIGN IN
-        </button>
-      </div>
+    <!-- RIGHT AUTHENTICATION PANEL -->
+    <section class="form-side">
+      <div class="form-wrapper">
 
-      <form id="authForm" novalidate>
+        <header class="brand">
+          <div class="brand-mark">L</div>
+          <div class="brand-name">LUXE AURA</div>
+          <p class="brand-tagline">JEWELRY BEYOND TIME</p>
+        </header>
 
-        <div class="field" id="nameField">
-          <label for="fullName">FULL NAME</label>
-          <input
-            type="text"
-            id="fullName"
-            placeholder="Enter your full name"
-            autocomplete="name"
-          >
+        <div class="form-heading">
+          <h2 id="formTitle">Create Your Account</h2>
+          <p id="formSubtitle">
+            Join the world of LUXE AURA.
+          </p>
         </div>
 
-        <div class="field">
-          <label for="email">EMAIL ADDRESS</label>
-          <input
-            type="email"
-            id="email"
-            placeholder="Enter your email address"
-            autocomplete="email"
-            required
+        <!-- SIGN UP / SIGN IN TABS -->
+        <div class="tabs">
+          <button
+            type="button"
+            class="tab active"
+            id="signupTab"
           >
+            SIGN UP
+          </button>
+
+          <button
+            type="button"
+            class="tab"
+            id="signinTab"
+          >
+            SIGN IN
+          </button>
         </div>
 
-        <div class="field">
-          <label for="password">PASSWORD</label>
-          <div class="password-wrap">
+        <!-- AUTHENTICATION FORM -->
+        <form id="authForm">
+
+          <div class="field" id="nameField">
+            <label for="fullName">Full Name</label>
             <input
-              type="password"
-              id="password"
-              placeholder="Enter your password"
-              autocomplete="new-password"
+              type="text"
+              id="fullName"
+              placeholder="Enter your full name"
+              autocomplete="name"
+            >
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              autocomplete="email"
               required
             >
-            <button class="show-password" type="button" data-target="password">SHOW</button>
           </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="new-password"
+                required
+              >
+
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="password"
+              >
+                SHOW
+              </button>
+            </div>
+          </div>
+
+          <div class="field" id="confirmField">
+            <label for="confirmPassword">Confirm Password</label>
+
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+              >
+
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="confirmPassword"
+              >
+                SHOW
+              </button>
+            </div>
+          </div>
+
+          <div id="message" role="status" aria-live="polite"></div>
+
+          <button
+            type="submit"
+            class="submit-btn"
+            id="submitBtn"
+          >
+            Create Account
+          </button>
+
+        </form>
+
+        <div class="footer-note">
+          By continuing, you agree to our
+          <a href="#terms">Terms</a> and
+          <a href="#privacy">Privacy Policy</a>.
+          <br><br>
+
+          <a href="https://sites.google.com/view/mellgreedmnatad/home">
+            ← Return to LUXE AURA
+          </a>
         </div>
 
-        <div class="field" id="confirmField">
-          <label for="confirmPassword">CONFIRM PASSWORD</label>
-          <div class="password-wrap">
-            <input
-              type="password"
-              id="confirmPassword"
-              placeholder="Confirm your password"
-              autocomplete="new-password"
-            >
-            <button class="show-password" type="button" data-target="confirmPassword">SHOW</button>
-          </div>
+        <div class="copyright">
+          © 2026 LUXE AURA. ALL RIGHTS RESERVED.
         </div>
 
-        <div class="message" id="message" role="status" aria-live="polite"></div>
-
-        <button class="submit-btn" id="submitBtn" type="submit">
-          CREATE MY ACCOUNT ↗
-        </button>
-
-      </form>
-
-      <div class="form-footer">
-        By continuing, you agree to our
-        <a href="#terms">Terms</a> and
-        <a href="#privacy">Privacy Policy</a>.
       </div>
+    </section>
 
-      <a class="back-link" href="https://YOUR-GOOGLE-SITES-URL">
-        ← BACK TO LUXE AURA
-      </a>
+  </main>
 
-    </div>
-  </section>
+  <script type="module" src="./script.js"></script>
 
-</main>
-
-<script type="module" src="./script.js"></script>
 </body>
 </html>
