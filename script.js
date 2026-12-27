@@ -12,29 +12,27 @@ import {
   "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 /* ==================================
-   FIREBASE CONFIGURATION
-   Replace these placeholders with
-   your existing LUXE AURA config.
+   LUXE AURA FIREBASE CONFIG
 ================================== */
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBXXwY7UQGwSkmJBXnJf2OTP6fj4dMT6sM",
+  authDomain: "natad-e725b.firebaseapp.com",
+  projectId: "natad-e725b",
+  storageBucket: "natad-e725b.firebasestorage.app",
+  messagingSenderId: "370099643158",
+  appId: "1:370099643158:web:ab38dcb2666f964d712637"
 };
 
 /* ==================================
    GOOGLE SITES LANDING PAGE
+   Replace when URL is available.
 ================================== */
 
-const LANDING_PAGE_URL =
-  "https://YOUR-GOOGLE-SITES-URL";
+const LANDING_PAGE_URL = "https://YOUR-GOOGLE-SITES-URL";
 
 /* ==================================
-   INITIALIZE FIREBASE
+   FIREBASE INITIALIZATION
 ================================== */
 
 const app = initializeApp(firebaseConfig);
@@ -45,6 +43,7 @@ const auth = getAuth(app);
 ================================== */
 
 const form = document.getElementById("authForm");
+
 const signupTab = document.getElementById("signupTab");
 const signinTab = document.getElementById("signinTab");
 
@@ -63,9 +62,32 @@ const submitBtn = document.getElementById("submitBtn");
 const message = document.getElementById("message");
 
 let currentMode = "signup";
+let redirecting = false;
 
 /* ==================================
-   MESSAGE DISPLAY
+   REDIRECT FUNCTION
+================================== */
+
+function redirectToLanding() {
+  if (redirecting) return;
+
+  if (
+    LANDING_PAGE_URL.includes("YOUR-GOOGLE-SITES-URL") ||
+    !LANDING_PAGE_URL.startsWith("https://")
+  ) {
+    showMessage(
+      "Authentication successful. Add your Google Sites URL in script.js to enable automatic redirection.",
+      "success"
+    );
+    return;
+  }
+
+  redirecting = true;
+  window.location.replace(LANDING_PAGE_URL);
+}
+
+/* ==================================
+   MESSAGE FUNCTIONS
 ================================== */
 
 function showMessage(text, type = "error") {
@@ -79,20 +101,21 @@ function clearMessage() {
 }
 
 /* ==================================
-   SWITCH SIGNUP / SIGNIN
+   FORM MODE
 ================================== */
 
 function setMode(mode) {
   currentMode = mode;
-  clearMessage();
 
   const isSignup = mode === "signup";
+
+  clearMessage();
 
   signupTab.classList.toggle("active", isSignup);
   signinTab.classList.toggle("active", !isSignup);
 
-  nameField.style.display = isSignup ? "block" : "none";
-  confirmField.style.display = isSignup ? "block" : "none";
+  nameField.hidden = !isSignup;
+  confirmField.hidden = !isSignup;
 
   fullName.required = isSignup;
   confirmPassword.required = isSignup;
@@ -118,22 +141,22 @@ signupTab.addEventListener("click", () => setMode("signup"));
 signinTab.addEventListener("click", () => setMode("signin"));
 
 /* ==================================
-   SHOW / HIDE PASSWORD
+   PASSWORD VISIBILITY
 ================================== */
 
 document.querySelectorAll(".show-password").forEach(button => {
   button.addEventListener("click", () => {
     const target = document.getElementById(button.dataset.target);
 
-    const isPassword = target.type === "password";
+    const show = target.type === "password";
 
-    target.type = isPassword ? "text" : "password";
-    button.textContent = isPassword ? "HIDE" : "SHOW";
+    target.type = show ? "text" : "password";
+    button.textContent = show ? "HIDE" : "SHOW";
   });
 });
 
 /* ==================================
-   FIREBASE ERROR MESSAGES
+   FIREBASE ERROR HANDLING
 ================================== */
 
 function friendlyError(error) {
@@ -145,7 +168,7 @@ function friendlyError(error) {
       return "Please enter a valid email address.";
 
     case "auth/weak-password":
-      return "Your password is too weak. Use at least 6 characters.";
+      return "Your password must contain at least 6 characters.";
 
     case "auth/user-not-found":
     case "auth/wrong-password":
@@ -153,13 +176,16 @@ function friendlyError(error) {
       return "Incorrect email or password. Please try again.";
 
     case "auth/too-many-requests":
-      return "Too many attempts. Please wait a while before trying again.";
+      return "Too many attempts. Please wait before trying again.";
 
     case "auth/network-request-failed":
-      return "Network error. Check your internet connection.";
+      return "Network error. Please check your internet connection.";
 
     case "auth/operation-not-allowed":
-      return "Email and password sign-in is not enabled in Firebase.";
+      return "Email and password authentication is not enabled in Firebase.";
+
+    case "auth/unauthorized-domain":
+      return "This website domain is not authorized in Firebase.";
 
     default:
       return error.message || "Something went wrong. Please try again.";
@@ -167,15 +193,24 @@ function friendlyError(error) {
 }
 
 /* ==================================
-   AUTHENTICATION FORM
+   SUBMIT FORM
 ================================== */
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  if (submitBtn.disabled || redirecting) return;
+
   clearMessage();
 
   const userEmail = email.value.trim();
   const userPassword = password.value;
+
+  if (!email.checkValidity()) {
+    showMessage("Please enter a valid email address.");
+    email.focus();
+    return;
+  }
 
   submitBtn.disabled = true;
   submitBtn.textContent = "PLEASE WAIT...";
@@ -210,13 +245,11 @@ form.addEventListener("submit", async (event) => {
       });
 
       showMessage(
-        "Your LUXE AURA account has been created. Redirecting...",
+        "Your LUXE AURA account has been created successfully.",
         "success"
       );
 
-      setTimeout(() => {
-        window.location.replace(LANDING_PAGE_URL);
-      }, 1200);
+      redirectToLanding();
 
     } else {
 
@@ -227,13 +260,11 @@ form.addEventListener("submit", async (event) => {
       );
 
       showMessage(
-        "Welcome back. Redirecting to LUXE AURA...",
+        "Welcome back to LUXE AURA.",
         "success"
       );
 
-      setTimeout(() => {
-        window.location.replace(LANDING_PAGE_URL);
-      }, 1000);
+      redirectToLanding();
 
     }
 
@@ -244,21 +275,28 @@ form.addEventListener("submit", async (event) => {
   } finally {
 
     submitBtn.disabled = false;
-    submitBtn.textContent = currentMode === "signup"
-      ? "CREATE MY ACCOUNT ↗"
-      : "SIGN IN ↗";
+
+    if (!redirecting) {
+      submitBtn.textContent = currentMode === "signup"
+        ? "CREATE MY ACCOUNT ↗"
+        : "SIGN IN ↗";
+    }
 
   }
 });
 
 /* ==================================
-   EXISTING AUTHENTICATED USER
+   AUTH STATE
 ================================== */
 
 onAuthStateChanged(auth, (user) => {
   if (user) {
-    window.location.replace(LANDING_PAGE_URL);
+    redirectToLanding();
   }
 });
+
+/* ==================================
+   INITIAL STATE
+================================== */
 
 setMode("signup");
