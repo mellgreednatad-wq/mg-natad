@@ -1,29 +1,16 @@
 ```javascript
-// ==========================================
-// LUXEAURA JEWELS
-// FIREBASE AUTHENTICATION
-// Firebase SDK 10.12.5
-// GOOGLE REDIRECT METHOD
-// ==========================================
-
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   updateProfile,
-  GoogleAuthProvider,
-  signInWithRedirect,
-  getRedirectResult
-} from
-"https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  setPersistence,
+  browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-// ==========================================
 // FIREBASE CONFIGURATION
-// ==========================================
-
 const firebaseConfig = {
   apiKey: "AIzaSyDuBPlmE7erUUx7hQ9SZBYHAzQCcyvZ7bI",
   authDomain: "luxeaura-708ac.firebaseapp.com",
@@ -34,89 +21,48 @@ const firebaseConfig = {
   measurementId: "G-ZWG8ZPNH77"
 };
 
-// ==========================================
 // INITIALIZE FIREBASE
-// ==========================================
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const googleProvider = new GoogleAuthProvider();
+const authReady = setPersistence(auth, browserLocalPersistence);
 
-googleProvider.setCustomParameters({
-  prompt: "select_account"
-});
+const landingPage =
+  "https://sites.google.com/view/mellgreedmnatad/home";
 
-// ==========================================
-// WEBSITE URL
-// ==========================================
-
-const LANDING_URL =
-"https://sites.google.com/view/mellgreedmnatad/home";
-
-// ==========================================
-// HTML ELEMENTS
-// ==========================================
-
+// ELEMENTS
 const signupForm = document.getElementById("signupForm");
 const loginForm = document.getElementById("loginForm");
 
-const signupName = document.getElementById("signupName");
-const signupEmail = document.getElementById("signupEmail");
-const signupPassword = document.getElementById("signupPassword");
-
-const loginEmail = document.getElementById("loginEmail");
-const loginPassword = document.getElementById("loginPassword");
-
 const signupButton = document.getElementById("signupButton");
 const loginButton = document.getElementById("loginButton");
-const googleButton = document.getElementById("googleSignIn");
 
 const signupMessage = document.getElementById("signupMessage");
 const loginMessage = document.getElementById("loginMessage");
-const googleMessage = document.getElementById("googleMessage");
+
+const signupTab = document.getElementById("signupTab");
+const loginTab = document.getElementById("loginTab");
 
 const formTitle = document.getElementById("formTitle");
 const formSubtitle = document.getElementById("formSubtitle");
-const switchText = document.getElementById("switchText");
 
-// ==========================================
-// MESSAGE SYSTEM
-// ==========================================
-
-function showMessage(element, message, type) {
-  if (!element) return;
-
+// HELPERS
+function showMessage(element, message, error = false) {
   element.textContent = message;
-  element.className = `message show ${type}`;
+  element.style.color = error ? "#e6a09a" : "#c6a56b";
 }
 
-function clearMessages() {
-  [
-    signupMessage,
-    loginMessage,
-    googleMessage
-  ].forEach(element => {
-    if (!element) return;
-
-    element.textContent = "";
-    element.className = "message";
-  });
+function setLoading(button, loading, normalText, loadingText) {
+  button.disabled = loading;
+  button.textContent = loading ? loadingText : normalText;
 }
 
-// ==========================================
-// ERROR HANDLING
-// ==========================================
+function redirectToLanding() {
+  window.location.replace(landingPage);
+}
 
 function getErrorMessage(error) {
-
-  console.error(
-    "Firebase Authentication Error:",
-    error.code,
-    error.message
-  );
-
-  const errors = {
+  const messages = {
     "auth/email-already-in-use":
       "This email already has an account. Please sign in.",
 
@@ -127,7 +73,7 @@ function getErrorMessage(error) {
       "Your password must contain at least 6 characters.",
 
     "auth/user-not-found":
-      "No account was found with this email.",
+      "No account found with this email.",
 
     "auth/wrong-password":
       "Incorrect password. Please try again.",
@@ -135,391 +81,188 @@ function getErrorMessage(error) {
     "auth/invalid-credential":
       "Incorrect email or password.",
 
+    "auth/invalid-login-credentials":
+      "Incorrect email or password.",
+
     "auth/too-many-requests":
       "Too many attempts. Please try again later.",
 
     "auth/network-request-failed":
-      "Network error. Check your internet connection.",
-
-    "auth/operation-not-allowed":
-      "Google or email authentication is not enabled in Firebase.",
-
-    "auth/unauthorized-domain":
-      "Your Vercel domain is not authorized in Firebase.",
-
-    "auth/account-exists-with-different-credential":
-      "An account already exists with this email using another sign-in method.",
-
-    "auth/user-disabled":
-      "This account has been disabled.",
-
-    "auth/web-storage-unsupported":
-      "Your browser does not support the required storage for sign-in.",
-
-    "auth/redirect-cancelled-by-user":
-      "Google sign-in was cancelled.",
-
-    "auth/invalid-api-key":
-      "The Firebase API key is invalid. Check your Firebase configuration."
+      "Network error. Check your internet connection."
   };
 
-  return errors[error.code] ||
-    "Authentication failed. Please try again.";
+  return messages[error.code] ||
+    "Something went wrong. Please try again.";
 }
 
-// ==========================================
-// LOADING BUTTON
-// ==========================================
-
-function setLoading(button, loading, normalText) {
-  if (!button) return;
-
-  button.disabled = loading;
-  button.textContent = loading
-    ? "PLEASE WAIT..."
-    : normalText;
-}
-
-// ==========================================
-// REDIRECT TO LANDING PAGE
-// ==========================================
-
-function redirectToLanding() {
-  window.location.replace(LANDING_URL);
-}
-
-// ==========================================
-// SIGNUP / LOGIN SWITCH
-// ==========================================
-
+// SWITCH FORMS
 function showSignup() {
+  signupForm.classList.add("active");
+  loginForm.classList.remove("active");
 
-  clearMessages();
+  signupTab.classList.add("active");
+  loginTab.classList.remove("active");
 
-  signupForm.classList.remove("hidden");
-  loginForm.classList.add("hidden");
-
-  formTitle.textContent = "Create Account.";
-
+  formTitle.textContent = "Create Your Account";
   formSubtitle.textContent =
-    "Begin your journey with timeless elegance.";
+    "Begin your journey into timeless elegance.";
 
-  switchText.innerHTML = `
-    Already have an account?
-    <button type="button" id="showLogin">Sign In</button>
-  `;
-
-  document.getElementById("showLogin")
-    .addEventListener("click", showLogin);
+  showMessage(signupMessage, "");
+  showMessage(loginMessage, "");
 }
 
 function showLogin() {
+  loginForm.classList.add("active");
+  signupForm.classList.remove("active");
 
-  clearMessages();
+  loginTab.classList.add("active");
+  signupTab.classList.remove("active");
 
-  signupForm.classList.add("hidden");
-  loginForm.classList.remove("hidden");
-
-  formTitle.textContent = "Welcome Back.";
-
+  formTitle.textContent = "Welcome Back";
   formSubtitle.textContent =
-    "Sign in to continue your Luxeaura experience.";
+    "Sign in to continue your Luxeaura journey.";
 
-  switchText.innerHTML = `
-    New to Luxeaura?
-    <button type="button" id="showSignup">Create Account</button>
-  `;
-
-  document.getElementById("showSignup")
-    .addEventListener("click", showSignup);
+  showMessage(signupMessage, "");
+  showMessage(loginMessage, "");
 }
 
-document.getElementById("showLogin")
-  .addEventListener("click", showLogin);
+signupTab.addEventListener("click", showSignup);
+loginTab.addEventListener("click", showLogin);
 
-// ==========================================
 // SHOW / HIDE PASSWORD
-// ==========================================
-
 document.querySelectorAll(".toggle-password").forEach(button => {
-
   button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.target);
+    const show = input.type === "password";
 
-    const input = document.getElementById(
-      button.dataset.target
-    );
-
-    if (!input) return;
-
-    const isHidden = input.type === "password";
-
-    input.type = isHidden ? "text" : "password";
-
-    button.textContent = isHidden ? "HIDE" : "SHOW";
-
+    input.type = show ? "text" : "password";
+    button.textContent = show ? "HIDE" : "SHOW";
   });
-
 });
 
-// ==========================================
-// EMAIL SIGNUP
-// ==========================================
-
+// EMAIL SIGN UP
 signupForm.addEventListener("submit", async event => {
-
   event.preventDefault();
 
-  clearMessages();
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
 
-  const name = signupName.value.trim();
-  const email = signupEmail.value.trim();
-  const password = signupPassword.value;
-
-  if (name.length < 2) {
-
-    showMessage(
-      signupMessage,
-      "Please enter your full name.",
-      "error"
-    );
-
+  if (!name) {
+    showMessage(signupMessage, "Please enter your full name.", true);
     return;
   }
 
   if (password.length < 6) {
-
     showMessage(
       signupMessage,
       "Password must contain at least 6 characters.",
-      "error"
+      true
     );
-
     return;
   }
 
   setLoading(
     signupButton,
     true,
-    "CREATE MY ACCOUNT ↗"
+    "CREATE ACCOUNT",
+    "CREATING ACCOUNT..."
   );
 
   try {
+    await authReady;
 
-    const result = await createUserWithEmailAndPassword(
+    const credential = await createUserWithEmailAndPassword(
       auth,
       email,
       password
     );
 
-    await updateProfile(result.user, {
+    await updateProfile(credential.user, {
       displayName: name
     });
 
     showMessage(
       signupMessage,
-      `Welcome to Luxeaura, ${name}! Redirecting...`,
-      "success"
+      "Account created successfully. Redirecting..."
     );
 
-    signupForm.reset();
-
-    setTimeout(redirectToLanding, 1200);
+    setTimeout(redirectToLanding, 1000);
 
   } catch (error) {
+    console.error("Signup error:", error);
 
     showMessage(
       signupMessage,
       getErrorMessage(error),
-      "error"
+      true
     );
 
     setLoading(
       signupButton,
       false,
-      "CREATE MY ACCOUNT ↗"
+      "CREATE ACCOUNT",
+      "CREATING ACCOUNT..."
     );
-
   }
-
 });
 
-// ==========================================
-// EMAIL LOGIN
-// ==========================================
-
+// EMAIL SIGN IN
 loginForm.addEventListener("submit", async event => {
-
   event.preventDefault();
 
-  clearMessages();
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
-  const email = loginEmail.value.trim();
-  const password = loginPassword.value;
-
-  setLoading(
-    loginButton,
-    true,
-    "SIGN IN ↗"
-  );
+  setLoading(loginButton, true, "SIGN IN", "SIGNING IN...");
 
   try {
+    await authReady;
 
-    const result = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-    const name = result.user.displayName;
+    await signInWithEmailAndPassword(auth, email, password);
 
     showMessage(
       loginMessage,
-      `Welcome back${name ? ", " + name : ""}! Redirecting...`,
-      "success"
+      "Welcome back. Redirecting..."
     );
 
-    loginForm.reset();
-
-    setTimeout(redirectToLanding, 1200);
+    setTimeout(redirectToLanding, 1000);
 
   } catch (error) {
+    console.error("Login error:", error);
 
     showMessage(
       loginMessage,
       getErrorMessage(error),
-      "error"
+      true
     );
 
-    setLoading(
-      loginButton,
-      false,
-      "SIGN IN ↗"
-    );
-
+    setLoading(loginButton, false, "SIGN IN", "SIGNING IN...");
   }
-
 });
 
-// ==========================================
-// GOOGLE SIGN-IN - REDIRECT METHOD
-// NO POPUP
-// ==========================================
-
-googleButton.addEventListener("click", async () => {
-
-  clearMessages();
-
-  googleButton.disabled = true;
-  googleButton.textContent = "REDIRECTING TO GOOGLE...";
-
-  try {
-
-    await signInWithRedirect(
-      auth,
-      googleProvider
-    );
-
-    // Browser navigates to Google.
-    // getRedirectResult handles the return.
-
-  } catch (error) {
-
-    showMessage(
-      googleMessage,
-      getErrorMessage(error),
-      "error"
-    );
-
-    googleButton.disabled = false;
-    googleButton.textContent = "CONTINUE WITH GOOGLE";
-
-  }
-
-});
-
-// ==========================================
-// HANDLE GOOGLE REDIRECT RESULT
-// RUNS WHEN USER RETURNS TO VERCEL
-// ==========================================
-
-async function handleGoogleRedirect() {
-
-  try {
-
-    const result = await getRedirectResult(auth);
-
-    if (result && result.user) {
-
-      const user = result.user;
-
-      showMessage(
-        googleMessage,
-        `Welcome${user.displayName ? ", " + user.displayName : ""}! Redirecting...`,
-        "success"
-      );
-
-      setTimeout(redirectToLanding, 1200);
-
-    }
-
-  } catch (error) {
-
-    showMessage(
-      googleMessage,
-      getErrorMessage(error),
-      "error"
-    );
-
-    googleButton.disabled = false;
-    googleButton.textContent = "CONTINUE WITH GOOGLE";
-
-  }
-
-}
-
-// Check whether the user is returning from Google.
-handleGoogleRedirect();
-
-// ==========================================
 // SELECTED PRODUCT
-// ==========================================
-
-const selectedProduct =
-  document.getElementById("selectedProduct");
-
-const productName =
-  document.getElementById("productName");
-
-const params = new URLSearchParams(
-  window.location.search
-);
-
-const product = params.get("product");
-
 const allowedProducts = [
   "Golden Elegance",
   "Heart of Love",
   "Classic Shine"
 ];
 
+const params = new URLSearchParams(window.location.search);
+const selectedProduct = params.get("product");
+
+const productNote = document.getElementById("productNote");
+const productName = document.getElementById("productName");
+
 if (
-  product &&
-  allowedProducts.includes(product) &&
   selectedProduct &&
+  allowedProducts.includes(selectedProduct) &&
+  productNote &&
   productName
 ) {
-
-  productName.textContent = product;
-
-  selectedProduct.classList.add("show");
-
+  productName.textContent = selectedProduct;
+  productNote.hidden = false;
 }
 
-// ==========================================
-// INITIALIZED
-// ==========================================
-
-console.log(
-  "LUXEAURA JEWELS Firebase Authentication Ready."
-);
+console.log("LUXEAURA JEWELS email authentication ready.");
 ```
