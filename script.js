@@ -1,95 +1,76 @@
-```javascript
-// ============================================
-// LUXE AURA — FIREBASE AUTHENTICATION
-// ============================================
 
 import { initializeApp } from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithPopup,
   updateProfile,
   onAuthStateChanged
 } from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-
-// FIREBASE CONFIGURATION
+/* ==================================
+   FIREBASE CONFIGURATION
+   Replace these placeholders with
+   your existing LUXE AURA config.
+================================== */
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBXXwY7UQGwSkmJBXnJf2OTP6fj4dMT6sM",
-  authDomain: "natad-e725b.firebaseapp.com",
-  projectId: "natad-e725b",
-  storageBucket: "natad-e725b.firebasestorage.app",
-  messagingSenderId: "370099643158",
-  appId: "1:370099643158:web:ab38dcb2666f964d712637"
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
 };
 
+/* ==================================
+   GOOGLE SITES LANDING PAGE
+================================== */
 
-// INITIALIZE FIREBASE
+const LANDING_PAGE_URL =
+  "https://YOUR-GOOGLE-SITES-URL";
+
+/* ==================================
+   INITIALIZE FIREBASE
+================================== */
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+/* ==================================
+   ELEMENTS
+================================== */
 
-// GOOGLE PROVIDER
-
-const googleProvider = new GoogleAuthProvider();
-
-googleProvider.setCustomParameters({
-  prompt: "select_account"
-});
-
-
-// REDIRECT DESTINATION
-
-const REDIRECT_URL =
-"https://sites.google.com/view/mellgreedmnatad/home";
-
-
-// HTML ELEMENTS
-
-const authForm = document.getElementById("authForm");
-
+const form = document.getElementById("authForm");
 const signupTab = document.getElementById("signupTab");
 const signinTab = document.getElementById("signinTab");
+
+const formTitle = document.getElementById("formTitle");
+const formSubtitle = document.getElementById("formSubtitle");
 
 const nameField = document.getElementById("nameField");
 const confirmField = document.getElementById("confirmField");
 
-const displayName = document.getElementById("displayName");
-const emailInput = document.getElementById("email");
-const passwordInput = document.getElementById("password");
-const confirmPasswordInput =
-document.getElementById("confirmPassword");
+const fullName = document.getElementById("fullName");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const confirmPassword = document.getElementById("confirmPassword");
 
 const submitBtn = document.getElementById("submitBtn");
-const googleSignInBtn =
-document.getElementById("googleSignInBtn");
-
 const message = document.getElementById("message");
 
-const formHeading = document.getElementById("formHeading");
-const formDescription =
-document.getElementById("formDescription");
+let currentMode = "signup";
 
-
-// STATE
-
-let isSignupMode = true;
-let authInProgress = false;
-let initialAuthCheck = true;
-
-
-// MESSAGE HANDLER
+/* ==================================
+   MESSAGE DISPLAY
+================================== */
 
 function showMessage(text, type = "error") {
   message.textContent = text;
-  message.className = `message ${type}`;
+  message.className = `message show ${type}`;
 }
 
 function clearMessage() {
@@ -97,257 +78,187 @@ function clearMessage() {
   message.className = "message";
 }
 
+/* ==================================
+   SWITCH SIGNUP / SIGNIN
+================================== */
 
-// LOADING HANDLER
-
-function setLoading(loading) {
-  submitBtn.disabled = loading;
-  googleSignInBtn.disabled = loading;
-
-  if (loading) {
-    submitBtn.textContent = isSignupMode
-      ? "CREATING ACCOUNT..."
-      : "SIGNING IN...";
-
-    googleSignInBtn.querySelector("span").textContent =
-      "PLEASE WAIT...";
-
-  } else {
-    submitBtn.textContent = isSignupMode
-      ? "CREATE ACCOUNT"
-      : "SIGN IN";
-
-    googleSignInBtn.querySelector("span").textContent =
-      "CONTINUE WITH GOOGLE";
-  }
-}
-
-
-// AUTH MODE
-
-function setMode(signup) {
-  isSignupMode = signup;
-
+function setMode(mode) {
+  currentMode = mode;
   clearMessage();
-  authForm.reset();
 
-  nameField.hidden = !signup;
-  confirmField.hidden = !signup;
+  const isSignup = mode === "signup";
 
-  signupTab.classList.toggle("active", signup);
-  signinTab.classList.toggle("active", !signup);
+  signupTab.classList.toggle("active", isSignup);
+  signinTab.classList.toggle("active", !isSignup);
 
-  formHeading.textContent = signup
-    ? "Create Account"
-    : "Welcome Back";
+  nameField.style.display = isSignup ? "block" : "none";
+  confirmField.style.display = isSignup ? "block" : "none";
 
-  formDescription.textContent = signup
-    ? "Begin your journey into timeless elegance."
-    : "Sign in to continue your Luxe Aura experience.";
+  fullName.required = isSignup;
+  confirmPassword.required = isSignup;
 
-  submitBtn.textContent = signup
-    ? "CREATE ACCOUNT"
-    : "SIGN IN";
-
-  passwordInput.autocomplete = signup
+  password.autocomplete = isSignup
     ? "new-password"
     : "current-password";
 
-  confirmPasswordInput.required = signup;
+  formTitle.textContent = isSignup
+    ? "Create Account."
+    : "Welcome Back.";
+
+  formSubtitle.textContent = isSignup
+    ? "Begin your journey into timeless elegance."
+    : "Sign in to continue your LUXE AURA experience.";
+
+  submitBtn.textContent = isSignup
+    ? "CREATE MY ACCOUNT ↗"
+    : "SIGN IN ↗";
 }
 
-signupTab.addEventListener("click", () => setMode(true));
-signinTab.addEventListener("click", () => setMode(false));
+signupTab.addEventListener("click", () => setMode("signup"));
+signinTab.addEventListener("click", () => setMode("signin"));
 
+/* ==================================
+   SHOW / HIDE PASSWORD
+================================== */
 
-// SHOW / HIDE PASSWORD
-
-document.querySelectorAll(".toggle-password").forEach(button => {
+document.querySelectorAll(".show-password").forEach(button => {
   button.addEventListener("click", () => {
-    const input = document.getElementById(button.dataset.target);
+    const target = document.getElementById(button.dataset.target);
 
-    const isVisible = input.type === "text";
+    const isPassword = target.type === "password";
 
-    input.type = isVisible ? "password" : "text";
-    button.textContent = isVisible ? "SHOW" : "HIDE";
+    target.type = isPassword ? "text" : "password";
+    button.textContent = isPassword ? "HIDE" : "SHOW";
   });
 });
 
+/* ==================================
+   FIREBASE ERROR MESSAGES
+================================== */
 
-// FRIENDLY ERROR MESSAGES
-
-function getFriendlyError(error) {
-  console.error("Firebase error:", error);
-
+function friendlyError(error) {
   switch (error.code) {
     case "auth/email-already-in-use":
-      return "This email already has an account. Please sign in.";
+      return "An account already exists with this email. Please sign in instead.";
 
     case "auth/invalid-email":
       return "Please enter a valid email address.";
 
     case "auth/weak-password":
-      return "Your password must contain at least 6 characters.";
+      return "Your password is too weak. Use at least 6 characters.";
 
-    case "auth/invalid-credential":
-    case "auth/wrong-password":
     case "auth/user-not-found":
-      return "Incorrect email or password.";
+    case "auth/wrong-password":
+    case "auth/invalid-credential":
+      return "Incorrect email or password. Please try again.";
 
-    case "auth/popup-closed-by-user":
-      return "Google sign-in was cancelled.";
-
-    case "auth/popup-blocked":
-      return "Your browser blocked the Google sign-in popup.";
-
-    case "auth/unauthorized-domain":
-      return "This domain is not authorized in Firebase. Add your Vercel domain.";
-
-    case "auth/operation-not-allowed":
-      return "This sign-in method is not enabled in Firebase.";
+    case "auth/too-many-requests":
+      return "Too many attempts. Please wait a while before trying again.";
 
     case "auth/network-request-failed":
       return "Network error. Check your internet connection.";
 
-    case "auth/too-many-requests":
-      return "Too many attempts. Please try again later.";
+    case "auth/operation-not-allowed":
+      return "Email and password sign-in is not enabled in Firebase.";
 
     default:
-      return "Authentication failed. Please try again.";
+      return error.message || "Something went wrong. Please try again.";
   }
 }
 
+/* ==================================
+   AUTHENTICATION FORM
+================================== */
 
-// REDIRECT
-
-function redirectToLandingPage() {
-  window.location.replace(REDIRECT_URL);
-}
-
-
-// EMAIL SIGN UP / SIGN IN
-
-authForm.addEventListener("submit", async (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
-
-  if (authInProgress) return;
-
   clearMessage();
 
-  const email = emailInput.value.trim();
-  const password = passwordInput.value;
-  const name = displayName.value.trim();
-  const confirmPassword = confirmPasswordInput.value;
+  const userEmail = email.value.trim();
+  const userPassword = password.value;
 
-  if (isSignupMode) {
-    if (!name) {
-      showMessage("Please enter your full name.");
-      return;
-    }
-
-    if (password.length < 6) {
-      showMessage("Password must contain at least 6 characters.");
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      showMessage("Your passwords do not match.");
-      return;
-    }
-  }
-
-  authInProgress = true;
-  setLoading(true);
+  submitBtn.disabled = true;
+  submitBtn.textContent = "PLEASE WAIT...";
 
   try {
-    if (isSignupMode) {
 
-      const userCredential =
-        await createUserWithEmailAndPassword(
-          auth,
-          email,
-          password
-        );
+    if (currentMode === "signup") {
 
-      await updateProfile(userCredential.user, {
-        displayName: name
+      const userName = fullName.value.trim();
+      const confirm = confirmPassword.value;
+
+      if (!userName) {
+        throw new Error("Please enter your full name.");
+      }
+
+      if (userPassword.length < 6) {
+        throw new Error("Your password must contain at least 6 characters.");
+      }
+
+      if (userPassword !== confirm) {
+        throw new Error("Your passwords do not match.");
+      }
+
+      const result = await createUserWithEmailAndPassword(
+        auth,
+        userEmail,
+        userPassword
+      );
+
+      await updateProfile(result.user, {
+        displayName: userName
       });
 
       showMessage(
-        "Account created successfully! Redirecting...",
+        "Your LUXE AURA account has been created. Redirecting...",
         "success"
       );
+
+      setTimeout(() => {
+        window.location.replace(LANDING_PAGE_URL);
+      }, 1200);
 
     } else {
 
       await signInWithEmailAndPassword(
         auth,
-        email,
-        password
+        userEmail,
+        userPassword
       );
 
       showMessage(
-        "Successfully signed in! Redirecting...",
+        "Welcome back. Redirecting to LUXE AURA...",
         "success"
       );
+
+      setTimeout(() => {
+        window.location.replace(LANDING_PAGE_URL);
+      }, 1000);
+
     }
 
-    redirectToLandingPage();
-
   } catch (error) {
-    showMessage(getFriendlyError(error));
 
-    authInProgress = false;
-    setLoading(false);
+    showMessage(friendlyError(error));
+
+  } finally {
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = currentMode === "signup"
+      ? "CREATE MY ACCOUNT ↗"
+      : "SIGN IN ↗";
+
   }
 });
 
-
-// GOOGLE SIGN IN
-
-googleSignInBtn.addEventListener("click", async () => {
-  if (authInProgress) return;
-
-  clearMessage();
-
-  authInProgress = true;
-  setLoading(true);
-
-  try {
-
-    await signInWithPopup(auth, googleProvider);
-
-    showMessage(
-      "Google sign-in successful! Redirecting...",
-      "success"
-    );
-
-    redirectToLandingPage();
-
-  } catch (error) {
-
-    showMessage(getFriendlyError(error));
-
-    authInProgress = false;
-    setLoading(false);
-  }
-});
-
-
-// CHECK EXISTING SESSION
+/* ==================================
+   EXISTING AUTHENTICATED USER
+================================== */
 
 onAuthStateChanged(auth, (user) => {
-  if (!initialAuthCheck) return;
-
-  initialAuthCheck = false;
-
-  if (user && !authInProgress) {
-    redirectToLandingPage();
+  if (user) {
+    window.location.replace(LANDING_PAGE_URL);
   }
 });
 
-
-// INITIAL MODE
-
-setMode(true);
-```
+setMode("signup");
