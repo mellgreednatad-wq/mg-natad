@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17120f">
-<title>LUXE AURA | Create Your Account</title>
+<title>LUXE AURA | Welcome</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,315 +13,393 @@
 
 <style>
 :root {
-  --bg:#17120f;
-  --panel:#211914;
-  --gold:#c8a875;
-  --cream:#f4eee5;
-  --muted:#aa9c8e;
-  --line:rgba(200,168,117,.25);
+  --bg: #17120f;
+  --panel: #211914;
+  --gold: #c8a875;
+  --cream: #f4eee5;
+  --muted: #b6a99a;
+  --line: rgba(200,168,117,.25);
 }
 
-* { margin:0; padding:0; box-sizing:border-box; }
-
-html { scroll-behavior:smooth; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 body {
-  min-height:100vh;
-  background:var(--bg);
-  color:var(--cream);
-  font-family:'DM Sans',sans-serif;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
 }
 
-a { text-decoration:none; color:inherit; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
 .page {
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
 .visual {
-  min-height:100vh;
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  align-items:flex-end;
-  padding:65px;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
   background:
-    linear-gradient(0deg,rgba(15,10,8,.85),rgba(15,10,8,.1)),
-    url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1500&q=90")
+    linear-gradient(rgba(15,10,8,.25),rgba(15,10,8,.75)),
+    url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1400&q=90")
     center/cover;
 }
 
-.visual::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:rgba(0,0,0,.08);
-  animation:zoom 15s ease-in-out infinite alternate;
-}
-
 .visual::after {
-  content:"";
-  position:absolute;
-  inset:22px;
-  border:1px solid rgba(200,168,117,.4);
-  pointer-events:none;
-}
-
-@keyframes zoom {
-  from { transform:scale(1); }
-  to { transform:scale(1.09); }
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(200,168,117,.4);
+  pointer-events: none;
 }
 
 .visual-content {
-  position:relative;
-  z-index:2;
-  animation:fadeUp 1.2s ease both;
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 12%;
+  z-index: 2;
+  animation: rise 1.2s ease both;
 }
 
-.visual small {
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:5px;
+.visual-content small {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 10px;
 }
 
-.visual h1 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(60px,7vw,105px);
-  font-weight:400;
-  line-height:.88;
-  margin:22px 0;
+.visual-content h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(50px, 6vw, 90px);
+  line-height: .95;
+  margin: 20px 0;
 }
 
-.visual h1 em {
-  color:var(--gold);
-  font-weight:400;
+.visual-content h1 em {
+  color: var(--gold);
 }
 
-.visual p {
-  max-width:350px;
-  color:#e0d4c7;
-  font-size:12px;
-  line-height:2;
+.visual-content p {
+  max-width: 350px;
+  color: #e0d5c8;
+  font-size: 12px;
+  line-height: 2;
 }
 
 .form-side {
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:55px 9%;
-  background:
-    radial-gradient(circle at 80% 10%,rgba(200,168,117,.07),transparent 35%),
-    var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 9%;
+  position: relative;
 }
 
-.form-wrap {
-  width:100%;
-  max-width:440px;
-  animation:fadeUp 1s ease both;
+.form-wrapper {
+  width: 100%;
+  max-width: 430px;
+  animation: rise 1s ease both;
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 45px;
+  transition: .3s;
+}
+
+.back-link:hover {
+  color: var(--gold);
+  transform: translateX(-4px);
 }
 
 .brand {
-  text-align:center;
-  margin-bottom:42px;
+  text-align: center;
+  margin-bottom: 35px;
 }
 
-.brand a {
-  font-family:'Cormorant Garamond',serif;
-  font-size:34px;
-  letter-spacing:7px;
-  color:var(--gold);
+.brand .monogram {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+  font-size: 40px;
+  letter-spacing: 8px;
+}
+
+.brand h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  font-weight: 400;
+  letter-spacing: 5px;
+  margin-top: 8px;
 }
 
 .brand p {
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:4px;
-  margin-top:9px;
-}
-
-.heading { margin-bottom:27px; }
-
-.heading small {
-  color:var(--gold);
-  letter-spacing:3px;
-  font-size:9px;
-}
-
-.heading h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:49px;
-  font-weight:400;
-  margin-top:9px;
-}
-
-.heading p {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-  margin-top:7px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 4px;
+  margin-top: 10px;
 }
 
 .tabs {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  border-bottom:1px solid var(--line);
-  margin-bottom:25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 30px;
 }
 
 .tab {
-  background:none;
-  border:0;
-  color:#8f8276;
-  padding:14px 5px;
-  cursor:pointer;
-  font-size:10px;
-  letter-spacing:2px;
-  border-bottom:2px solid transparent;
-  transition:.3s;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  padding: 15px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: .3s;
 }
 
 .tab.active {
-  color:var(--gold);
-  border-color:var(--gold);
+  color: var(--gold);
+  border-color: var(--gold);
 }
 
-.field { margin-bottom:18px; }
+.field {
+  margin-bottom: 19px;
+}
 
 .field label {
-  display:block;
-  color:#d8cbbd;
-  font-size:10px;
-  letter-spacing:1.5px;
-  margin-bottom:9px;
+  display: block;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
 }
 
 .field input {
-  width:100%;
-  background:var(--panel);
-  border:1px solid rgba(200,168,117,.2);
-  outline:none;
-  color:var(--cream);
-  padding:16px;
-  font-family:inherit;
-  font-size:12px;
-  transition:.3s;
+  width: 100%;
+  height: 50px;
+  padding: 0 15px;
+  background: #1c1511;
+  border: 1px solid rgba(200,168,117,.25);
+  outline: none;
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  transition: .3s;
 }
 
 .field input:focus {
-  border-color:var(--gold);
-  box-shadow:0 0 0 3px rgba(200,168,117,.08);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200,168,117,.07);
 }
 
-.field input::placeholder { color:#786d62; }
+.field input::placeholder {
+  color: #82766b;
+}
 
-.password-wrap { position:relative; }
+.password-wrap {
+  position: relative;
+}
 
-.password-wrap input { padding-right:65px; }
+.password-wrap input {
+  padding-right: 65px;
+}
 
 .show-password {
-  position:absolute;
-  right:13px;
-  top:50%;
-  transform:translateY(-50%);
-  background:none;
-  border:0;
-  color:var(--gold);
-  font-size:9px;
-  cursor:pointer;
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 0;
+  color: var(--gold);
+  font-size: 9px;
+  cursor: pointer;
 }
 
-.submit-btn {
-  width:100%;
-  border:0;
-  background:var(--gold);
-  color:#17120f;
-  padding:17px;
-  margin-top:8px;
-  cursor:pointer;
-  font-size:10px;
-  letter-spacing:2.5px;
-  font-weight:600;
-  transition:.35s;
+.primary-btn {
+  width: 100%;
+  min-height: 53px;
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  color: var(--bg);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: .35s;
 }
 
-.submit-btn:hover {
-  background:var(--cream);
-  transform:translateY(-3px);
+.primary-btn:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+  transform: translateY(-3px);
 }
 
-.submit-btn:disabled {
-  opacity:.6;
-  cursor:wait;
-  transform:none;
+.primary-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
 }
 
 .message {
-  display:none;
-  padding:13px;
-  margin:15px 0;
-  font-size:11px;
-  line-height:1.6;
-  border:1px solid var(--line);
+  display: none;
+  margin: 18px 0;
+  padding: 13px;
+  font-size: 11px;
+  line-height: 1.7;
+  border: 1px solid var(--line);
+  background: rgba(200,168,117,.07);
 }
 
-.message.show { display:block; }
-.message.error { color:#f0a49b; border-color:rgba(240,164,155,.35); }
-.message.success { color:#c8d8ad; border-color:rgba(200,216,173,.35); }
-
-.form-footer {
-  text-align:center;
-  margin-top:25px;
-  color:var(--muted);
-  font-size:10px;
-  line-height:2;
+.message.show {
+  display: block;
 }
 
-.form-footer a { color:var(--gold); }
-
-.back-link {
-  display:block;
-  text-align:center;
-  margin-top:28px;
-  color:#a99b8c;
-  font-size:9px;
-  letter-spacing:2px;
-  transition:.3s;
+.message.error {
+  color: #ffb5a9;
+  border-color: rgba(255,120,100,.35);
 }
 
-.back-link:hover { color:var(--gold); }
+.message.success {
+  color: #c5e5bc;
+  border-color: rgba(150,210,130,.35);
+}
 
-@keyframes fadeUp {
-  from { opacity:0; transform:translateY(25px); }
-  to { opacity:1; transform:translateY(0); }
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 26px 0;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+
+.google-btn {
+  width: 100%;
+  height: 52px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  background: transparent;
+  border: 1px solid rgba(200,168,117,.45);
+  color: var(--cream);
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .35s;
+}
+
+.google-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+.google-btn:hover {
+  background: var(--gold);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+.google-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.footer-note {
+  text-align: center;
+  color: #897e72;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media(max-width:850px) {
-  .page { grid-template-columns:1fr; }
-  .visual {
-    min-height:300px;
-    padding:40px;
+  .page {
+    grid-template-columns: 1fr;
   }
-  .visual::after { inset:12px; }
-  .visual h1 { font-size:60px; }
-  .form-side { min-height:auto; padding:55px 8%; }
+
+  .visual {
+    min-height: 310px;
+    height: 35vh;
+  }
+
+  .visual-content {
+    bottom: 12%;
+  }
+
+  .visual-content h1 {
+    font-size: 50px;
+  }
+
+  .form-side {
+    min-height: auto;
+    padding: 45px 8% 65px;
+  }
+
+  .back-link {
+    margin-bottom: 30px;
+  }
 }
 
 @media(max-width:480px) {
-  .visual { min-height:260px; padding:35px; }
-  .visual h1 { font-size:51px; }
-  .form-side { padding:45px 7%; }
-  .heading h2 { font-size:42px; }
-  .brand { margin-bottom:35px; }
+  .visual {
+    min-height: 250px;
+  }
+
+  .visual-content h1 {
+    font-size: 43px;
+  }
+
+  .form-side {
+    padding: 35px 7% 50px;
+  }
+
+  .brand h2 {
+    font-size: 25px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
-    animation-duration:.01ms !important;
-    transition-duration:.01ms !important;
-    scroll-behavior:auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -336,46 +414,44 @@ a { text-decoration:none; color:inherit; }
       <small>THE ART OF ELEGANCE</small>
       <h1>Wear Your<br><em>Radiance.</em></h1>
       <p>
-        Discover the beauty of timeless jewelry.
-        A world of elegance, individuality, and
-        meaningful details awaits.
+        Discover a world of timeless beauty.
+        Every piece tells a story of elegance,
+        individuality, and personal expression.
       </p>
     </div>
   </section>
 
   <section class="form-side">
-    <div class="form-wrap">
+    <div class="form-wrapper">
+
+      <a class="back-link"
+         href="https://sites.google.com/view/mellgreedmnatad/home">
+        ← BACK TO LUXE AURA
+      </a>
 
       <div class="brand">
-        <a href="#">LUXE AURA</a>
+        <div class="monogram">LA</div>
+        <h2>LUXE AURA</h2>
         <p>TIMELESS BEAUTY · ETERNAL ELEGANCE</p>
       </div>
 
-      <div class="heading">
-        <small>WELCOME TO LUXE AURA</small>
-        <h2 id="formTitle">Create Account.</h2>
-        <p id="formSubtitle">
-          Begin your journey into timeless elegance.
-        </p>
-      </div>
-
       <div class="tabs">
-        <button class="tab active" id="signupTab" type="button">
+        <button type="button" class="tab active" id="signupTab">
           CREATE ACCOUNT
         </button>
-        <button class="tab" id="signinTab" type="button">
+        <button type="button" class="tab" id="signinTab">
           SIGN IN
         </button>
       </div>
 
-      <form id="authForm" novalidate>
+      <form id="authForm">
 
         <div class="field" id="nameField">
-          <label for="fullName">FULL NAME</label>
+          <label for="displayName">FULL NAME</label>
           <input
             type="text"
-            id="fullName"
-            placeholder="Enter your full name"
+            id="displayName"
+            placeholder="Enter your name"
             autocomplete="name"
           >
         </div>
@@ -385,7 +461,7 @@ a { text-decoration:none; color:inherit; }
           <input
             type="email"
             id="email"
-            placeholder="Enter your email address"
+            placeholder="Enter your email"
             autocomplete="email"
             required
           >
@@ -399,9 +475,12 @@ a { text-decoration:none; color:inherit; }
               id="password"
               placeholder="Enter your password"
               autocomplete="new-password"
+              minlength="6"
               required
             >
-            <button class="show-password" type="button" data-target="password">SHOW</button>
+            <button type="button" class="show-password" data-target="password">
+              SHOW
+            </button>
           </div>
         </div>
 
@@ -414,27 +493,33 @@ a { text-decoration:none; color:inherit; }
               placeholder="Confirm your password"
               autocomplete="new-password"
             >
-            <button class="show-password" type="button" data-target="confirmPassword">SHOW</button>
+            <button type="button" class="show-password" data-target="confirmPassword">
+              SHOW
+            </button>
           </div>
         </div>
 
-        <div class="message" id="message" role="status" aria-live="polite"></div>
+        <div id="message" class="message" role="status" aria-live="polite"></div>
 
-        <button class="submit-btn" id="submitBtn" type="submit">
-          CREATE MY ACCOUNT ↗
+        <button type="submit" class="primary-btn" id="submitBtn">
+          CREATE ACCOUNT
         </button>
 
       </form>
 
-      <div class="form-footer">
-        By continuing, you agree to our
-        <a href="#terms">Terms</a> and
-        <a href="#privacy">Privacy Policy</a>.
-      </div>
+      <div class="divider">OR CONTINUE WITH</div>
 
-      <a class="back-link" href="https://YOUR-GOOGLE-SITES-URL">
-        ← BACK TO LUXE AURA
-      </a>
+      <button type="button" class="google-btn" id="googleSignInBtn">
+        <img
+          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+          alt=""
+        >
+        CONTINUE WITH GOOGLE
+      </button>
+
+      <div class="footer-note">
+        LUXURY. HERITAGE. TIMELESS.
+      </div>
 
     </div>
   </section>
@@ -442,5 +527,6 @@ a { text-decoration:none; color:inherit; }
 </main>
 
 <script type="module" src="./script.js"></script>
+
 </body>
 </html>
